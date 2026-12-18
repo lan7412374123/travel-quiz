@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f3ec">
+<title>日本旅行個性研究所｜TRAVEL MATCH LAB</title>
+<style>
+:root{--ink:#3d4943;--muted:#66736b;--cream:#faf8f2;--paper:#fffefa;--green:#8eaa95;--green2:#eaf1e9;--pink:#f3d8d3;--yellow:#f4e8bd;--line:#e8e5dc;--shadow:0 18px 55px rgba(65,78,67,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65}
+button{font:inherit;cursor:pointer}.shell{max-width:930px;margin:auto;padding:26px 20px 60px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;color:var(--muted);font-size:14px}.brand{font-weight:850;letter-spacing:.1em;color:#63796a}.pill{background:#edf1e9;border-radius:99px;padding:7px 13px}
+.hero,.panel,.result{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}
+.hero{padding:42px 34px;text-align:center;position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;opacity:.55}.hero:before{width:180px;height:180px;background:var(--pink);left:-75px;top:-80px}.hero:after{width:160px;height:160px;background:var(--yellow);right:-65px;bottom:-80px}
+.hero-art{height:170px;display:flex;justify-content:center;align-items:center;position:relative;z-index:1}.travel-art{width:245px;height:155px;position:relative}.sun{position:absolute;width:67px;height:67px;border-radius:50%;background:#f4e4a9;right:26px;top:0}.cloud{position:absolute;left:8px;top:21px;font-size:39px;color:#d6e5d8}.suitcase{position:absolute;left:78px;bottom:10px;width:91px;height:88px;background:#a9c4ae;border:4px solid #66836e;border-radius:15px;transform:rotate(-5deg)}.suitcase:before{content:"";position:absolute;width:33px;height:17px;border:4px solid #66836e;border-bottom:0;border-radius:12px 12px 0 0;left:24px;top:-20px}.suitcase:after{content:"✿";position:absolute;left:29px;top:19px;color:#fff8e9;font-size:29px}.wheel{position:absolute;bottom:-11px;left:13px;width:12px;height:12px;background:#66836e;border-radius:50%;box-shadow:48px 0 #66836e}.plane{position:absolute;right:5px;top:71px;font-size:34px;transform:rotate(-12deg)}
+h1{font-size:clamp(29px,5vw,42px);line-height:1.25;margin:8px 0 12px;letter-spacing:.03em}.lead{color:var(--muted);max-width:590px;margin:0 auto 22px;font-size:16px}.hero-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0 26px}.hero-tags span{font-size:13px;background:#f4f1e8;padding:7px 12px;border-radius:99px}.primary,.secondary{border:0;border-radius:15px;padding:13px 23px;font-weight:800;transition:.2s;font-size:15px}.primary{background:#789780;color:white;box-shadow:0 5px 0 #5f7f68}.primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 #5f7f68}.secondary{background:#f0f1eb;color:#647368}.note{font-size:13px;color:var(--muted);margin-top:18px}
+.hidden{display:none!important}.progress-wrap{margin:0 0 18px}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:8px}.bar{height:9px;background:#e9e9df;border-radius:99px;overflow:hidden}.bar>div{height:100%;background:#91ad98;border-radius:99px;transition:width .25s}
+.panel{padding:30px 32px 27px}.section-label{display:inline-flex;background:#edf2ec;color:#6e8975;padding:7px 13px;border-radius:99px;font-size:13px;font-weight:800}.q-count{float:right;color:#9aa39c;font-size:14px}
+.question-top{display:grid;grid-template-columns:116px 1fr;gap:20px;align-items:center;margin:18px 0 8px}.question-art{height:112px;border-radius:22px;background:linear-gradient(145deg,#f8eee8,#f1f3e8);display:grid;place-items:center;position:relative;overflow:hidden}.art-orbit{position:absolute;width:77px;height:77px;border:2px dashed rgba(120,151,128,.35);border-radius:50%}.art-emoji{font-size:55px;filter:drop-shadow(0 5px 2px rgba(76,89,76,.10));z-index:1;transform:rotate(-5deg)}.art-spark{position:absolute;color:#c49b63;font-size:18px}.spark-a{top:12px;right:17px}.spark-b{bottom:12px;left:16px}.art-caption{position:absolute;bottom:4px;right:10px;font-size:10px;color:#839184;letter-spacing:.08em}
+.question{font-size:25px;line-height:1.45;margin:0 0 6px;font-weight:850}.hint{color:var(--muted);font-size:14px;margin:0 0 20px}.group{margin:24px 0}.group-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:17px;font-weight:850;margin-bottom:12px;color:#647c69}.group-badge{font-size:12px;font-weight:750;background:#eef3ed;color:#5e7864;padding:3px 10px;border-radius:99px}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.option{display:flex;gap:13px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:17px;padding:16px 16px;color:var(--ink);transition:.16s;min-height:104px}.option:hover{border-color:#a8c0ac;background:#fbfdf9}.option.selected{border:2px solid #86a58e;background:#eff5ef;padding:15.5px}.mark{width:23px;height:23px;flex:0 0 23px;border:1.5px solid #c7d0c8;border-radius:50%;display:grid;place-items:center;margin-top:1px;color:white;font-size:13px;font-weight:900}.multi .mark{border-radius:7px}.selected .mark{background:#789780;border-color:#789780}.opt-copy{flex:1;min-width:0;display:block}.opt-head{display:block;font-weight:850;font-size:17px;line-height:1.45;margin-bottom:7px;color:#394a40}.opt-desc{display:block;font-size:14.5px;line-height:1.65;color:#68766d}.limit-note{font-size:13px;color:#a17d59;margin-top:8px}.nav{display:flex;justify-content:space-between;gap:12px;margin-top:30px}.nav button{min-width:130px}.nav .primary:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}.toast{color:#a06c48;font-size:13px;min-height:20px;margin-top:8px}
+.result{padding:32px}.result-head{text-align:center;padding:10px 0 22px}.result-emoji{font-size:54px}.result h2{font-size:30px;margin:8px 0}.result-sub{color:var(--muted);font-size:15px}.match-intro{text-align:center;padding:15px 0 12px}.match-kicker{font-size:12px;font-weight:900;letter-spacing:.17em;color:#8aa18e}.match-intro h3{font-size:24px;margin:6px 0}.match-intro p{font-size:14px;color:var(--muted);margin:0 auto 18px;max-width:620px}
+.destination-card{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:start;border:1px solid var(--line);background:#fff;border-radius:19px;padding:18px;margin:12px 0}.rank-number{width:38px;height:38px;border-radius:13px;background:#eaf1e9;color:#65816b;font-size:19px;font-weight:900;display:grid;place-items:center}.destination-area{font-size:12px;color:#87958b;font-weight:750}.destination-main h4{font-size:20px;margin:1px 0 6px}.destination-main p{font-size:14px;color:#647168;margin:0 0 10px;line-height:1.65}.reason-list{display:flex;flex-wrap:wrap;gap:6px}.reason-list span{font-size:12px;background:#f5f2e9;border-radius:99px;padding:5px 9px;color:#7a7866}.why-match{background:#fbfaf6;border:1px solid #eeeae0;border-radius:13px;padding:10px 12px;margin-top:10px}.why-match> b{display:block;font-size:12px;color:#63796a;margin-bottom:7px}.caution-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.caution-list>b{font-size:11px;color:#a17d68;align-self:center}.caution-list span{font-size:11px;background:#f8eee8;color:#96715f;border-radius:99px;padding:4px 8px}.match-score{text-align:right;min-width:65px}.match-score strong{font-size:19px;color:#789780;display:block}.match-score small{font-size:10px;color:#9aa39c}.disclaimer{font-size:12px;line-height:1.65;color:#8a928b;background:#f7f6f0;border-radius:14px;padding:12px 14px;margin:16px 0 22px}
+.result-section{border-top:1px solid var(--line);padding:20px 0}.result-section h3{margin:0 0 12px;font-size:19px}.summary-category{margin:15px 0 20px}.summary-category h4{font-size:15px;color:#708976;margin:0 0 8px}.answer-line{padding:12px 14px;border-radius:12px;background:#f7f7f1;margin:8px 0;font-size:14px;line-height:1.7}.answer-line b{display:block;font-size:14px;margin-bottom:5px;color:#3f5045}.answer-line span{font-weight:700;color:#748779}.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}.small{font-size:13px;color:var(--muted)}
+.result-actions-top{margin:0 0 22px}.member-copy{padding:6px 10px;font-size:12px;border-radius:10px;white-space:nowrap}.group-compare-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}.group-person-check{display:flex;align-items:center;gap:8px;padding:9px 11px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:14px}.group-person-check input{accent-color:#789780;width:17px;height:17px}.group-stat{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px 12px;border-bottom:1px solid #e8e5dc;font-size:13px}.group-stat:last-child{border-bottom:0}.group-stat strong{color:#526d59}.group-bar{height:7px;background:#e8ece5;border-radius:99px;overflow:hidden;margin-top:5px}.group-bar i{display:block;height:100%;background:#8eaa95}.group-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.profile-type{border:1px solid #e8e5dc;background:linear-gradient(135deg,#f7f4eb,#eef4ed);border-radius:22px;padding:24px 22px;margin:14px 0 20px;text-align:center}.profile-type .eyebrow{font-size:12px;letter-spacing:.15em;color:#829583;font-weight:900}.type-code-pill{display:inline-block;margin:10px auto 4px;padding:6px 18px;border-radius:99px;background:#6b8b74;color:#fff;font-size:20px;font-weight:900;letter-spacing:.18em}.profile-type h3{font-size:27px;margin:6px 0 8px}.profile-type p{margin:0 auto;max-width:640px;color:#55655b;font-size:14.5px;line-height:1.7}.type-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}.type-badge{font-size:12.5px;font-weight:750;background:#fff;border:1px solid #dce4da;color:#58705e;padding:5px 12px;border-radius:99px}.type-sub{margin-top:14px;padding-top:12px;border-top:1px dashed #d7dfd5;font-size:13.5px;color:#68766d}.type-sub strong{color:#4f6856}
+.dim-list{display:grid;gap:12px;margin:14px 0}.dim-card{background:#f7f7f1;border:1px solid var(--line);border-radius:15px;padding:13px 16px}.dim-head{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:800;margin-bottom:8px;gap:8px}.dim-side{display:flex;align-items:center;gap:6px}.dim-side.active{color:#4b6b54}.dim-side.muted{color:#98a29b;font-weight:600}.dim-track{position:relative;height:10px;background:#e4e9e1;border-radius:99px;overflow:hidden}.dim-fill-left{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#789780,#a2bfa9);border-radius:99px}.dim-fill-right{position:absolute;right:0;top:0;bottom:0;background:linear-gradient(270deg,#c9a07b,#e0c4a8);border-radius:99px}.dim-mid{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;transform:translateX(-1px)}.dim-desc{font-size:12px;color:#738077;margin-top:6px;display:flex;justify-content:space-between}
+.type-grid-all{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}.type-mini{background:#f7f7f1;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left}.type-mini.is-top{background:#eef5ee;border:2px solid #8eaa95}.type-mini-head{display:flex;justify-content:space-between;align-items:center;font-weight:850;font-size:14px;color:#3d4e43;margin-bottom:4px;gap:6px}.type-mini-code{font-size:11px;font-weight:800;letter-spacing:.1em;padding:2px 7px;border-radius:99px;background:#e6ece4;color:#4f6b57}.type-mini.is-top .type-mini-code{background:#789780;color:#fff}.type-mini p{margin:0;font-size:12.5px;color:#68766d;line-height:1.55}
+.profile-grid{display:grid;grid-template-columns:minmax(220px,.9fr) 1.1fr;gap:18px;align-items:center;margin:16px 0}.radar-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;display:grid;place-items:center}.radar-wrap svg{width:100%;max-width:360px;height:auto;overflow:visible}.trait-list{display:grid;gap:10px}.trait-item{background:#f7f7f1;border-radius:13px;padding:10px 12px}.trait-head{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:800}.trait-bar{height:8px;background:#e6e9e1;border-radius:99px;margin-top:7px;overflow:hidden}.trait-bar i{display:block;height:100%;background:#8eaa95;border-radius:99px}.trait-note{font-size:12px;color:#89948b;margin-top:10px}.profile-section{border-top:1px solid var(--line);padding:20px 0}.profile-section h3{margin:0 0 8px;font-size:19px}
+details.all-types-toggle{margin-top:12px}details.all-types-toggle summary{cursor:pointer;font-size:14px;font-weight:800;color:#5c7a64;padding:10px 14px;background:#f2f5f0;border-radius:12px;list-style:none}details.all-types-toggle summary::-webkit-details-marker{display:none}
+
+.group-accordion-list{display:grid;gap:9px;margin-top:12px}.group-accordion{border:1px solid var(--line);border-radius:15px;background:#fff;overflow:hidden}.group-accordion>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;min-height:58px}.group-accordion>summary::-webkit-details-marker{display:none}.group-accordion-title{font-weight:850;color:#43594a;flex:1;min-width:0}.group-accordion-meta{font-size:12px;color:#7c897f;text-align:right}.group-accordion-chevron{font-size:18px;color:#789780;transition:transform .18s}.group-accordion[open] .group-accordion-chevron{transform:rotate(180deg)}.group-accordion-body{padding:0 14px 12px;border-top:1px solid #f0eee8}.group-accordion-body .group-stat:last-child{border-bottom:0}.group-detail-item{align-items:center}.group-detail-copy{min-width:0;flex:1}.group-detail-count{white-space:nowrap;text-align:right}.group-accordion-body .small{overflow-wrap:anywhere}
+.history-list{display:grid;gap:8px;margin-top:10px}.history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;background:#f7f7f1;border:1px solid var(--line);border-radius:13px}.history-item-main{min-width:0}.history-item-main strong{display:block;color:#43594a}.history-item-main small{display:block;color:#7c897f;font-size:12px}.history-item-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.history-item button{white-space:nowrap;padding:8px 12px;font-size:13px}.history-item .history-delete{background:#f7ece8;color:#986f62}.group-common-list{display:grid;gap:8px}.group-common-item{display:grid;grid-template-columns:24px 1fr auto;gap:9px;align-items:start;padding:11px 12px;border:1px solid #e8e5dc;border-radius:12px;background:#fbfcf8}.group-common-check{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#eaf1e9;color:#66836e;font-weight:900}.group-common-copy{min-width:0}.group-common-copy strong{display:block;color:#43594a;font-size:14px}.group-common-copy .small{margin-top:3px}.group-common-count{font-size:12px;color:#718675;white-space:nowrap;font-weight:800}
+
+@media(max-width:680px){.profile-grid{grid-template-columns:1fr}.profile-type{padding:18px 14px}.history-item{align-items:flex-start;flex-wrap:wrap}.history-item-actions{width:100%;justify-content:flex-start}.topbar-right{gap:5px;flex-wrap:wrap;justify-content:flex-end}.home-btn{padding:7px 9px;font-size:12px}}
+@media print{.profile-type,.radar-wrap,.trait-item,.type-mini,.dim-card{break-inside:avoid;page-break-inside:avoid}.profile-grid{grid-template-columns:42% 58%;gap:12px}.radar-wrap svg{max-width:300px}}
+@media(max-width:680px){.shell{padding:15px 12px 40px}.hero{padding:30px 18px}.panel{padding:22px 16px}.question-top{grid-template-columns:84px 1fr;gap:13px}.question-art{height:88px}.art-emoji{font-size:43px}.question{font-size:21px}.options{grid-template-columns:1fr}.option{min-height:0;padding:15px}.option.selected{padding:14.5px}.opt-head{font-size:17px}.opt-desc{font-size:14.5px}.nav button{min-width:0;flex:1}.result{padding:22px 15px}.topbar{margin-bottom:13px}.destination-card{grid-template-columns:38px 1fr;gap:10px;padding:14px}.rank-number{width:34px;height:34px}.match-score{grid-column:2;text-align:left;display:flex;gap:6px;align-items:baseline}.match-score strong{font-size:15px}.match-score small{font-size:11px}}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}html,body{background:var(--cream)!important}.shell{max-width:930px;padding:26px 20px 60px;margin:0 auto}.topbar{display:flex}.result-actions{display:none}.hero,.panel,.result{box-shadow:var(--shadow);border:1px solid var(--line)}.destination-card,.result-section,.summary-category{break-inside:avoid;page-break-inside:avoid}}
+@page{size:auto;margin:10mm}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.home-btn{padding:8px 14px;font-size:13px;border-radius:12px;white-space:nowrap}
+@media screen{.topbar{position:sticky;top:0;z-index:30;background:rgba(250,248,242,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:10px 0;margin:-10px 0 14px}}
+@media(max-width:520px){.topbar .pill{display:none}}
+.home-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.group-missing{outline:2px dashed #e0a79c;outline-offset:8px;border-radius:16px}
+.global-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#3d4943;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;line-height:1.5;opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.global-toast.show{opacity:1;transform:translate(-50%,0)}
+button:focus-visible{outline:3px solid #8eaa95;outline-offset:2px}
+@media print{.home-btn,.global-toast{display:none!important}}
+ .exclusive-hint{font-size:14px;font-weight:850;color:#6e8975;margin-top:10px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar"><div class="brand">✿ TRAVEL MATCH LAB</div><div class="topbar-right"><button class="secondary home-btn hidden" id="topHomeBtn" onclick="goHome()">🏠 回主頁</button><button class="secondary home-btn hidden" id="topCopyQuestionBtn" onclick="copyCleanQuestionBank()">複製乾淨的完整題庫</button><div class="pill">每種旅行個性，都有自己的精彩。</div></div></div>
+  <section id="home" class="hero">
+    <div class="hero-art"><div class="travel-art"><div class="sun"></div><div class="cloud">☁</div><div class="suitcase"><i class="wheel"></i></div><div class="plane">✈</div></div></div>
+    <div class="hero-tags"><span>住宿購物</span><span>美食景點</span><span>行程節奏</span><span>16型人格</span></div>
+    <h1>日本旅行個性研究所</h1>
+    <p class="lead">每個人都有自己的旅行風格！測出你的 16 型旅遊人格，探索最適合你的日本目的地，也發現你和旅伴之間有趣的旅行默契！</p>
+    <div class="home-actions">
+      <button class="primary" id="startBtn" onclick="startQuiz()">開始測驗　→</button>
+      <button class="primary hidden" id="viewResultBtn" onclick="viewMyResult()">查看我的結果　→</button>
+      <button class="secondary" id="matesBtn" onclick="openMates()">✿ 旅伴比較小組</button>
+      <button class="secondary hidden" id="resetBtn" onclick="restartQuiz()">重新作答</button>
+    </div>
+    <div class="note"><span id="quizInfo">共 6 大類・30 題・依題目選擇單選或複選</span><br>完成後會分析你的 16 型旅人性格與四大維度，並推薦最匹配的 5 個日本城市／城市組合。<br>想比較朋友的答案？完成測驗後，到「匯入旅伴」貼上大家的答案代碼即可。</div>
+    <details class="all-types-toggle" id="homeHistoryToggle" style="text-align:left;position:relative;z-index:1">
+      <summary>查看這台裝置的歷次測驗紀錄 ▾</summary>
+      <div id="homeHistoryBody" class="history-list"></div>
+    </details>
+  </section>
+
+  <section id="nameStep" class="hero hidden">
+    <div class="hero-art"><div class="travel-art"><div class="sun"></div><div class="cloud">☁</div><div class="suitcase"><i class="wheel"></i></div><div class="plane">✈</div></div></div>
+    <h1 style="font-size:30px">先認識一下你！</h1>
+    <p class="lead">開始測驗前，先輸入你的名字或暱稱。完成後會自動帶入你的旅伴資料，不需要再重複輸入。</p>
+    <div style="max-width:420px;margin:0 auto;text-align:left">
+      <label for="quizUserName" style="font-weight:800;font-size:14px">你的名字／暱稱</label>
+      <input id="quizUserName" type="text" maxlength="30" autocomplete="nickname" placeholder="例如：小安" style="display:block;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;margin:8px 0 16px;font:inherit;background:#fff">
+    </div>
+    <div class="home-actions"><button class="primary" onclick="confirmNameAndStart()">確認，開始測驗 →</button><button class="secondary" onclick="showPage('home')">返回主頁</button></div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="progress-wrap"><div class="progress-meta"><span id="progressText">第 1 / 30 題</span><span id="progressPct">0%</span></div><div class="bar"><div id="progressBar" style="width:0%"></div></div></div>
+    <div class="panel">
+      <div><span class="section-label" id="sectionName"></span><span class="q-count" id="qCount"></span></div>
+      <div class="question-top"><div class="question-art" id="questionArt"></div><div><h2 class="question" id="questionText"></h2><p class="hint" id="questionHint"></p></div></div>
+      <div id="groups"></div>
+      <div class="nav"><button class="secondary" onclick="previousQuestion()">← 上一題</button><button class="primary" id="nextBtn" onclick="nextQuestion()">下一題 →</button></div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="results" class="result hidden">
+    <div class="result-head"><div class="result-emoji">🧳🌿</div><div class="section-label">TRAVEL MATCH LAB · YOUR TRAVEL PROFILE</div><h2>你的旅行人格與目的地配對報告</h2><p class="result-sub">除了完整作答摘要，也幫你分析 16 型旅人性格、四大維度與日本旅行目的地配對。</p></div>
+    <div class="result-actions result-actions-top"><button class="primary" onclick="copyMyResult()">複製我的答案代碼</button><button class="secondary" onclick="openComparison()">查看旅伴比較</button><button class="secondary" onclick="window.print()">列印／另存 PDF</button><button class="secondary" onclick="restartQuiz()">重新作答</button></div>
+    <div id="resultBody"></div>
+    <div class="result-section" id="historySection"><h3>✿ 這台裝置的歷次測驗紀錄</h3><p class="small">每次完成測驗都會另外保存一筆，重新作答不會覆蓋先前紀錄。紀錄只保存在目前瀏覽器／裝置中。</p><div id="historyBody" class="history-list"></div></div>
+  </section>
+
+  <section id="mates" class="result hidden">
+    <div class="result-head"><div class="result-emoji">👯</div><div class="section-label">TRAVEL MATE GROUP</div><h2>匯入旅伴</h2><p class="result-sub">把大家的答案代碼集中在這裡，比較 16 型旅遊性格、偏好，以及行前需要先溝通的地方。</p></div>
+    <div class="result-actions result-actions-top"><button class="secondary" onclick="openComparison()">旅伴綜合比較報告</button></div>
+    <div class="result-section" style="text-align:left">
+      <h3>加入旅伴</h3>
+      <p class="small">使用方式：① 完成自己的測驗，在結果頁按「複製我的答案代碼」傳給朋友 → ② 請朋友完成測驗，把他複製的答案代碼傳給你 → ③ 貼上答案代碼即可自動帶入對方名字；舊格式代碼才需要手動填寫姓名。每次匯入一位旅伴，名單最多 10 人（含自己）。</p>
+      <label for="importName" style="font-size:14px;font-weight:800">旅伴姓名／暱稱（選填，代碼有名字時會自動帶入）</label>
+      <input id="importName" type="text" maxlength="30" placeholder="若答案代碼未附名字，可填寫" style="display:block;width:100%;max-width:420px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:7px 0 14px;font:inherit">
+      <label for="importText" style="font-size:14px;font-weight:800">貼上對方複製的答案代碼</label>
+      <textarea id="importText" rows="5" placeholder="直接貼上完整答案代碼，例如：a1b2c3|1.A,2.BD,3.C,4.ACE,..." style="display:block;width:100%;padding:13px;border:1px solid var(--line);border-radius:14px;font:inherit;resize:vertical"></textarea>
+      <div class="result-actions" style="justify-content:flex-start"><button class="primary" onclick="importFriend()">解析並加入比較</button></div>
+      <div id="homeStatus" class="small" aria-live="polite" style="margin-top:10px"></div>
+    </div>
+    <div class="result-section" id="rosterSection"><div id="rosterPreview"></div></div>
+  </section>
+
+  <section id="comparison" class="result hidden">
+    <div class="result-head"><div class="result-emoji">👯‍♀️</div><div class="section-label">TRAVEL MATE COMPARISON</div><h2>旅伴綜合比較報告</h2><p class="result-sub">比較大家的 16 型旅遊性格、五大性向、實際作答與日本目的地偏好。</p></div>
+    <div class="result-actions result-actions-top"><button class="secondary" onclick="openMates()">匯入旅伴</button></div>
+    <div id="comparisonBody"><p class="small">加入至少一位旅伴後，就能在這裡查看完整比較報告。</p></div>
+  </section>
+</div>
+<div id="globalToast" class="global-toast" role="status" aria-live="polite"></div>
+<script>
+
+const DATA = [{"title":"住宿偏好","questions":[{"prompt":"如果住宿預算有限時，你最希望飯店具備哪些條件？","groups":[{"title":"","mode":"multi","limit":2,"options":[{"key":"A","label":"交通便利派","description":"離車站 5 分鐘內，累了可快速回飯店放東西、休息；貴一點也沒關係，方便最重要。"},{"key":"B","label":"省錢實際派","description":"走 10～15 分鐘到車站也可以，價格便宜最重要；能省就省，把住宿預算留給美食、購物和景點。"},{"key":"C","label":"住宿體驗派","description":"喜歡溫泉旅館、設計簡約、景觀飯店或日式榻榻米等特色住宿；貴一點也沒關係，舒服享受最重要。"},{"key":"D","label":"飯店早餐派","description":"希望飯店附早餐，睡醒、起床就能吃，不用另外花時間找餐廳。"}]}]},{"prompt":"關於房間、床鋪及個人需求，你有哪些要求？","groups":[{"title":"","mode":"multi","limit":null,"options":[{"key":"A","label":"衛生潔淨派","description":"浴室、床鋪要乾淨無異味，不接受明顯髒污。"},{"key":"B","label":"隔音與溫控派","description":"在意隔音、遮光與空調穩定，睡覺不想被打擾。"},{"key":"C","label":"一人一床","description":"希望有自己的床和棉被，不想跟別人搶棉被。"},{"key":"D","label":"偏硬床墊","description":"喜歡偏硬、有支撐力的床墊。"},{"key":"E","label":"偏軟床墊","description":"喜歡偏軟、有包覆感的床墊。"},{"key":"F","label":"空間寬敞派","description":"房間要夠大，可以同時攤開兩個 28 吋行李箱。"},{"key":"G","label":"獨立衛浴派","description":"不接受共用浴室，房間內要有自己的衛浴。"},{"key":"I","label":"行李寄放派","description":"希望可提前寄放行李、退房後暫存、彈性服務。"}]}]},{"prompt":"你比較喜歡哪種住宿安排與生活習慣？","groups":[{"title":"","mode":"single","limit":null,"options":[{"key":"A","label":"固定住宿派","description":"整趟住同一間飯店，不想一直整理行李、換飯店。"},{"key":"B","label":"效率移動派","description":"依照城市更換飯店，減少跨城市來回交通時間。"},{"key":"C","label":"體驗不同住宿派","description":"願意換住不同風格的飯店，增加旅行新鮮感。"},{"key":"D","label":"沒有特別偏好","description":"只要地點、價格合理，怎麼住都可以。"}]}]}]},{"title":"景點與旅遊體驗","questions":[{"prompt":"旅行時，你最喜歡探索哪一種地方？","groups":[{"title":"","mode":"multi","limit":5,"options":[{"key":"A","label":"繁華都市派","description":"喜歡高樓大廈、百貨商圈及展望台夜景，越熱鬧越有旅行的感覺。"},{"key":"B","label":"悠閒小鎮派","description":"喜歡傳統老街、地方市集及人情味小鎮，慢慢逛、慢慢感受。"},{"key":"C","label":"寺廟神社派","description":"喜歡參拜寺廟、神社，收集御守、御朱印，感受傳統宗教文化。"},{"key":"D","label":"歷史建築派","description":"喜歡古城、天守閣、城跡、庭園及歷史古蹟，欣賞傳統建築美學。"},{"key":"E","label":"海岸風景派","description":"喜歡海洋、沙灘、海岸線及漁港風光，看到海景就很滿足。"},{"key":"F","label":"山林自然派","description":"喜歡森林、湖泊、溪谷及高山步道，想走進大自然、遠離城市喧囂。"},{"key":"G","label":"冬季雪景派","description":"喜歡銀白雪景、雪地玩雪、滑雪或賞冰雕，想感受浪漫的冬日雪國氣氛！"},{"key":"H","label":"藝術文創派","description":"喜歡美術館、博物館、特色建築及文創園區，感受設計美學。"},{"key":"I","label":"夜生活文化派","description":"喜歡居酒屋橫丁、屋台、夜市、酒吧街或深夜食堂，感受越夜越熱鬧的在地夜生活！"},{"key":"J","label":"秘境跳島派","description":"走訪偏遠離島、秘境聚落或跳島路線，看少人造訪的風景。"},{"key":"K","label":"沒有特別偏好","description":"只要景點有特色、值得一去，不太限制類型。"}]}]},{"prompt":"除了看風景，你最期待安排哪些體驗活動？","groups":[{"title":"","mode":"multi","limit":5,"options":[{"key":"A","label":"主題樂園派","description":"喜歡大型遊樂園及刺激設施，願意花一整天排隊玩設施。"},{"key":"B","label":"和服拍照派","description":"喜歡穿和服等日本傳統服飾，在古街或漂亮建築拍照留念。"},{"key":"C","label":"傳統演藝派","description":"喜歡看結合當地文化的動態表演，例如歌舞伎、相撲、太鼓演出，感受現場震撼！"},{"key":"D","label":"觀光工廠派","description":"喜歡逛觀光工廠或特色工坊，親自操作、參與體驗比單純參觀更有趣！"},{"key":"E","label":"戶外散步派","description":"喜歡在公園、湖畔、海邊或自然步道散步，不一定需要特別的活動。"},{"key":"F","label":"景觀交通派","description":"喜歡搭纜車、觀光船或特色小火車，享受沿途風景。"},{"key":"G","label":"動物生態派","description":"喜歡動物園、水族館，或近距離觀察自然環境中的動物。"},{"key":"H","label":"手作體驗派","description":"喜歡採果（草莓）、製作糕點、抹茶或地方特色手作課程，動手做出屬於自己的紀念品。"},{"key":"I","label":"溫泉放鬆派","description":"喜歡泡溫泉、逛溫泉街、泡足湯，走一整天後好好放鬆。"},{"key":"J","label":"咖啡廳放空派","description":"喜歡找特色咖啡廳，喝咖啡、吃甜點、聊天休息。"},{"key":"K","label":"沒有特別偏好","description":"對這些活動沒有特別執著，跟著大家安排即可。"}]}]},{"prompt":"如果某個景點非常值得一去，你對交通時間與現場人潮的接受度？","groups":[{"title":"交通時間接受度","mode":"single","limit":null,"options":[{"key":"A","label":"便利至上派","description":"單程最好 30 分鐘內，不想把太多時間花在坐車上。"},{"key":"B","label":"適度移動派","description":"單程 30～60 分鐘可以接受，交通時間不要太誇張就好。"},{"key":"C","label":"值得就去派","description":"單程 1～2 小時沒問題，只要景色或體驗真的很棒！"},{"key":"D","label":"遠程探險派","description":"即使來回超過 3.5 小時也願意，只要難得一見就值得專程前往！"}]},{"title":"景點人潮接受度","mode":"single","limit":null,"options":[{"key":"A","label":"熱鬧氣氛派","description":"喜歡熱鬧、有觀光氣氛的地方，即使熱門景點人潮很多，也不太影響遊玩心情。"},{"key":"B","label":"一般人潮可接受派","description":"熱門景點有一些人潮很正常，只要不至於擁擠到寸步難行，都可以接受。"},{"key":"C","label":"避開尖峰人潮派","description":"不喜歡人擠人，希望能避開熱門時段，寧願早起或晚點前往，也想保有舒服的遊覽品質。"},{"key":"D","label":"清幽悠閒派","description":"非常不喜歡擁擠的人潮，希望景點盡量清幽、安靜，不想排隊或在人群中移動。"}]}]},{"prompt":"除了一般景點，你還想體驗哪些日本特色？","groups":[{"title":"季節限定風景（依四季分）","mode":"multi","limit":2,"options":[{"key":"A","label":"春季花景派（春）","description":"櫻花、夜櫻、櫻花隧道、粉蝶花／芝櫻等春花。"},{"key":"B","label":"夏季慶典與花海派（夏）","description":"夏日祭、花火大會、浴衣祭典、薰衣草／向日葵等夏花。"},{"key":"C","label":"秋季楓葉與銀杏派（秋）","description":"賞楓、紅葉夜間點燈、金黃銀杏大道。"},{"key":"D","label":"冬季雪景與點燈派（冬）","description":"燈海、冰雪祭典、雪燈路。"},{"key":"E","label":"沒有特別偏好","description":"對季節限定景觀沒有特別執著，順其自然就好。"}]},{"title":"日本特色娛樂","mode":"multi","limit":3,"options":[{"key":"A","label":"動漫與各類IP 朝聖派","description":"秋葉原、中野 Broadway、寶可夢中心、吉卜力、三麗鷗、各類 IP、聖地巡禮、夾娃娃機與扭蛋。"},{"key":"B","label":"日本特色店家派","description":"唐吉訶德、百圓商店、藥妝連鎖、柏青哥、卡拉 OK、錢湯。"},{"key":"C","label":"演出 Live 派","description":"演唱會、Live house、劇場或音樂劇（如寶塚、四季劇團）。"},{"key":"D","label":"現場觀賽派","description":"看一場棒球、足球或大相撲，感受日本現場應援氣氛。"},{"key":"E","label":"祭典與地方慶典派","description":"神社祭典、神轎遊行或民俗慶典，感受道地節慶氛圍。"},{"key":"F","label":"歷史和平派","description":"廣島、長崎、沖繩戰跡等具有歷史意義的地點。"},{"key":"G","label":"運動冒險派","description":"滑雪、登山健行、潛水浮潛、單車、露營或賞鯨。"},{"key":"H","label":"鐵道交通迷派","description":"觀光列車、特色電車、鐵道攝影或收集站章與路線。"},{"key":"I","label":"沒有特別偏好","description":"對這些特色娛樂沒有特別執著，跟著大家安排即可。"}]}]},{"prompt":"你最喜歡哪一種旅遊氣候？","groups":[{"title":"旅遊氣溫","mode":"single","limit":null,"options":[{"key":"A","label":"熱情夏日派","description":"30°C 以上也 OK！太陽越大越有度假的感覺，短袖短褲、冰飲冰品通通安排上！"},{"key":"B","label":"舒適溫暖派","description":"20～30°C 最舒服，不冷不熱，整天在外面走都很輕鬆。"},{"key":"C","label":"涼爽秋日派","description":"10～20°C 剛剛好，披件外套散步最享受，走一整天也不會流汗。"},{"key":"D","label":"冰天雪地派","description":"10°C 以下也很愛！穿上大衣、圍上圍巾，冷冷的空氣才有冬天旅行的氣氛。"}]},{"title":"空氣濕度接受度","mode":"single","limit":null,"options":[{"key":"A","label":"乾爽至上派","description":"濕度低於 40% 最舒服！空氣乾爽不悶，臉不易出油、頭髮不毛躁，但皮膚偏乾需保濕。"},{"key":"B","label":"舒適普通派","description":"濕度 40～60% 最剛好，不會太乾燥也不會太悶熱，體感與妝髮維持都適中。"},{"key":"C","label":"普通耐受派","description":"濕度 60～85% 也 OK，臉易出油、自然捲容易毛躁但不極端就不影響心情。"},{"key":"D","label":"高濕無感派","description":"濕度 85% 以上也不太受影響，就算空氣偏濕重、容易出油又堪稱自然捲地獄，我也能照樣開心玩。"}]}]}]},{"title":"飲食與美食偏好","questions":[{"prompt":"吃飯的預算與排隊耐受度，你比較接近哪一種？","groups":[{"title":"餐飲預算與檔次","mode":"single","limit":null,"options":[{"key":"A","label":"精緻美食派","description":"難得出國就是要吃高級的！願意花預算吃和牛、懷石、米其林或頂級餐廳。"},{"key":"B","label":"高低交錯彈性派","description":"高級料理與平價小吃交錯安排最棒，預算分配有彈性。"},{"key":"C","label":"高 CP 美食派","description":"喜歡道地平價美食與在地小吃，吃得飽、吃得巧、CP 值高最重要！"},{"key":"D","label":"隨性方便派","description":"吃飯不用太講究，超商、連鎖店、路邊小吃都可以，不想在吃飯上花太多預算。"}]},{"title":"名店排隊耐受度","mode":"single","limit":null,"options":[{"key":"A","label":"排隊甘願派","description":"只要是夢幻名店，排隊 60 分鐘甚至更久也甘願，滑手機聊天等一下沒關係！"},{"key":"B","label":"適度排隊派","description":"名店最多等 30～60 分鐘，超過就看當下時間決定要不要換一間。"},{"key":"C","label":"快速入座派","description":"最多接受等 15～30 分鐘，不想把寶貴的旅遊時間花在排隊上。"},{"key":"D","label":"絕不排隊派","description":"看到排隊人潮就想放棄，願意事先訂位、安排用餐時間的餐廳。"}]}]},{"prompt":"你平常喜歡吃哪些料理或餐飲體驗？","groups":[{"title":"","mode":"multi","limit":5,"options":[{"key":"A","label":"飯食派","description":"丼飯、咖哩飯、蛋包飯、日式定食等，喜歡有飯、有主菜的飽足感。"},{"key":"B","label":"麵食派","description":"拉麵、沾麵、烏龍麵、蕎麥麵等，看到一碗熱騰騰的麵就很滿足。"},{"key":"C","label":"肉食派","description":"燒肉、牛舌、和牛、串燒、炸串，無肉不歡、喜歡大口吃肉。"},{"key":"D","label":"海鮮生食派","description":"壽司、生魚片、生蝦、海鮮丼等新鮮海產，看到海味就想吃。"},{"key":"E","label":"鍋物及鐵板料理派","description":"壽喜燒、涮涮鍋或大阪燒、文字燒等鐵板料理，喜歡熱騰騰、可以慢慢吃的餐點。"},{"key":"F","label":"異國料理派","description":"即使到了日本，也願意嘗試義大利麵、披薩、中華料理等非日本料理。"},{"key":"G","label":"蔬食健康餐派","description":"沙拉碗、蔬食定食、植物肉或原型食物為主的輕食路線。"},{"key":"H","label":"甜點派","description":"蛋糕、聖代、和菓子、冰淇淋或在地甜點，下午茶想吃點甜的！"},{"key":"I","label":"茶飲咖啡派","description":"喜歡特色咖啡廳、手沖咖啡、拿鐵，以及抹茶、焙茶、烏龍茶等各類茶飲。"},{"key":"J","label":"微醺酒鬼派","description":"啤酒、清酒、梅酒、燒酎、調酒、居酒屋或小酌酒吧，晚上就是要微醺一下！"},{"key":"K","label":"沒有特別偏好","description":"不挑食，基本上什麼都願意嘗試。"}]}]},{"prompt":"多人用餐默契與飲食禁忌，有哪些需要大家知道？","groups":[{"title":"多人用餐與點餐默契","mode":"multi","limit":2,"options":[{"key":"A","label":"行前對清單＆一起吃派","description":"出發前先對好忌口、過敏與想吃的清單，找大家都能配合的餐廳，開心地一起吃飯同樂。"},{"key":"B","label":"彈性分開吃派","description":"想吃的差太多時，可接受偶爾分開用餐、各自吃喜歡的，之後再集合。"},{"key":"C","label":"各點各的不勉強派","description":"每個人點自己真正想吃的就好，不一定要全部共食，也不會硬逼大家吃同一道。"},{"key":"D","label":"分享共食嘗鮮派","description":"喜歡大家點不一樣的互相分食，這樣一次可以吃到更多口味與菜色。"},{"key":"E","label":"餐廳不回訪派","description":"一趟旅程希望盡量嘗試不同店家，同一間餐廳通常不會特地再吃第二次。"},{"key":"F","label":"隨緣吃飽即可派","description":"只要大家都有東西吃、不要餓肚子就好，沒有特別要求。"}]},{"title":"飲食禁忌與口味","mode":"multi","limit":null,"options":[{"key":"A","label":"不吃生食","description":"生魚片、生蛋、生肉都不太行。"},{"key":"B","label":"海鮮限制","description":"不吃海鮮或甲殼類，或有海鮮過敏。"},{"key":"C","label":"不吃牛肉","description":"飲食習慣或宗教因素不吃牛肉。"},{"key":"D","label":"不吃豬肉","description":"飲食習慣或宗教因素不吃豬肉。"},{"key":"E","label":"素食或蛋奶素","description":"需安排蔬食、素食或鍋邊素友善餐廳。"},{"key":"F","label":"海鮮素","description":"不吃紅肉與禽肉，但可吃海鮮與魚類。"},{"key":"G","label":"不吃內臟或奇特食材","description":"納豆、內臟、馬肉等不敢嘗試。"},{"key":"H","label":"不吃辣","description":"吃辣會不舒服，點餐或選店時需要特別留意。"},{"key":"I","label":"忌蔥薑蒜香菜派","description":"對辛香料或香菜敏感，點餐時需要特別避開。"},{"key":"J","label":"其他過敏或宗教飲食限制","description":"如堅果、乳製品、麩質、清真等，細節請另外告知主揪。"},{"key":"K","label":"口味偏好重口味派","description":"喜歡濃郁鹹香、酸爽開胃、甜鹹交錯或辛辣刺激等重口味料理。"},{"key":"L","label":"口味偏好清淡派","description":"特別喜歡清淡原味、不過度調味，能吃出食材本身鮮甜的料理。"},{"key":"M","label":"沒有特別禁忌","description":"沒有食物過敏或忌口限制。"}]}]}]},{"title":"購物與消費偏好","questions":[{"prompt":"出國逛街，你最喜歡去哪幾種地方掃貨？","groups":[{"title":"","mode":"multi","limit":3,"options":[{"key":"A","label":"百貨與 Outlet 派","description":"大型百貨（如高島屋）或 Outlet，品牌集中、環境舒適或折扣好挖。"},{"key":"B","label":"熱鬧商圈派","description":"喜歡商店街與徒步區（如心齋橋、表參道），邊逛街邊感受熱鬧氣氛。"},{"key":"C","label":"文創選物店派","description":"喜歡逛生活雜貨與設計選物店（如 LOFT、Hands），挖掘特色小物。"},{"key":"D","label":"古著二手店派","description":"喜歡逛古著店與二手商店，淘老件服飾、配件、相機或特色單品。"},{"key":"E","label":"超市與市場派","description":"很喜歡逛當地超市、傳統市場，專門找水果、零食、熟食及特價品！"},{"key":"F","label":"綜合賣場派","description":"超愛逛唐吉訶德這類大型綜合賣場，商品應有盡有，可以花時間慢慢挖寶。"},{"key":"G","label":"隨興不強求派","description":"對購物場所沒有特別執著，順路經過再看就好。"}]}]},{"prompt":"你出國最想購買哪些戰利品？","groups":[{"title":"","mode":"multi","limit":3,"options":[{"key":"A","label":"潮流穿搭派","description":"服飾、球鞋、包包及個人穿搭用品（如 BEAMS、Uniqlo、ABC-MART）。"},{"key":"B","label":"美妝生活派","description":"藥妝、保養品、彩妝及日常實用小物。"},{"key":"C","label":"3C 家電派","description":"電器、3C 產品、相機及實用生活家電。"},{"key":"D","label":"伴手禮零食派","description":"當地特色零食、名產、伴手禮及紀念品。"},{"key":"E","label":"文創選物派","description":"文創雜貨、文具及設計選物（如 LOFT、Hands）。"},{"key":"F","label":"收藏與嗜好品派","description":"公仔、模型、卡牌、限定周邊或興趣相關收藏。"},{"key":"G","label":"隨緣不強求派","description":"沒有特定非買不可的類型，看到喜歡或順眼再買。"}]}]},{"prompt":"你的逛街節奏與幫親友代購的底線是？","groups":[{"title":"逛街節奏","mode":"single","limit":null,"options":[{"key":"A","label":"慢逛比價派","description":"喜歡慢慢看、仔細挑選並多間比價，看到喜歡的會花時間研究。"},{"key":"B","label":"清單快狠準派","description":"出發前就列好購物清單，進店拿了就結帳，絕對不浪費時間瞎逛！"},{"key":"C","label":"衝動隨興派","description":"不事先做功課，現場看到喜歡、價格合理就直接買單。"}]},{"title":"代購底線","mode":"single","limit":null,"options":[{"key":"A","label":"代購熱心派","description":"喜歡幫親友代購，願意花時間幫忙找商品或比價。"},{"key":"B","label":"代購順路限定派","description":"只幫忙買「有給明確照片／型號且順路」的商品，不負責尋找或比價，絕不影響原本行程。"},{"key":"C","label":"拒絕代購派","description":"出國時間寶貴、行李箱空間有限，只想專心買自己的東西！"}]}]}]},{"title":"行程節奏與體力分配","questions":[{"prompt":"你的出國作息與體力步調是？","groups":[{"title":"出國作息與行程緊湊度","mode":"single","limit":null,"options":[{"key":"A","label":"早鳥特種兵派","description":"早上 7～8 點準時出門、晚上 10 點才回飯店，一天塞滿 4～5 個行程才覺得回本！"},{"key":"B","label":"標準充實派","description":"早上 9 點左右出發，一天排 2～3 個主要景點，節奏剛剛好、不會太趕也不無聊。"},{"key":"C","label":"睡飽慢活派","description":"出國就是要放鬆！睡到自然醒、10～11 點再出門，一天 1～2 個重點行程就好。"},{"key":"D","label":"完全隨性空白派","description":"不想照表操課，只訂機票飯店，當天睡醒看心情決定要去哪裡！"}]},{"title":"每天走路步數與交通移動","mode":"single","limit":null,"options":[{"key":"A","label":"鐵腿耐走王派","description":"每天走 20,000 步以上完全沒問題，用雙腳探索城市最過癮！"},{"key":"B","label":"適度步行派","description":"每天 10,000～15,000 步剛剛好，走累了找間咖啡廳或餐廳坐一下就能恢復。"},{"key":"C","label":"能坐就不站派","description":"走超過 10,000 步就會開始腳痠，希望能多搭地鐵、公車或計程車代步。"},{"key":"D","label":"定點懶人派","description":"不想一直走路或頻繁轉車，希望景點集中，甚至包車或定點度假最舒服。"}]}]},{"prompt":"行程規劃的細緻度與自由時間安排，你偏好哪一種？","groups":[{"title":"","mode":"single","limit":null,"options":[{"key":"A","label":"表格控精準派","description":"希望出發前把車次、餐廳、備案都查好排進時間表，照著計畫走最有安全感！"},{"key":"B","label":"大方向彈性派","description":"每天先抓出 1～2 個必去重點和大致動線，其餘時間看當天狀況彈性調整。"},{"key":"C","label":"下午放空休息派","description":"希望每天下午保留 1～2 小時空檔，可以回飯店小睡、放空或各自自由活動。"},{"key":"D","label":"跟著走不操心派","description":"對行程細節沒特別要求，只要有人安排好，我負責開心跟著玩就好！"}]}]}]},{"title":"生活習慣與同遊默契","questions":[{"prompt":"旅費預算與預算落差，你比較接近哪一種？","groups":[{"title":"每人每天預算（含住宿、餐飲、交通，不含機票與購物）","mode":"single","limit":null,"options":[{"key":"A","label":"精打細算派","description":"每天約 NT$3,000 以下，住宿、吃飯以平價實用為主，錢要花在刀口上。"},{"key":"B","label":"平衡實惠派","description":"每天約 NT$3,000～5,000，該享受的享受，其他地方盡量節制。"},{"key":"C","label":"舒適享受派","description":"每天約 NT$5,000～8,000，願意為舒適的住宿和好吃的餐廳多花一點。"},{"key":"D","label":"盡情享受派","description":"每天 NT$8,000 以上，旅行就是要玩得盡興，預算不是第一考量。"}]},{"title":"預算有落差時","mode":"single","limit":null,"options":[{"key":"A","label":"配合多數派","description":"預算有落差時，我願意配合大家的標準，不太堅持。"},{"key":"B","label":"自費升級派","description":"想吃好一點、住好一點時，我願意自己多付，但不要求大家一起升級。"},{"key":"C","label":"統一標準派","description":"希望出發前先講好共同的預算上限，大家一起遵守，避免有人被迫多花或超支。"},{"key":"D","label":"各自安排派","description":"預算差太多時，可以分開吃飯、分開行動，各自花在想花的地方。"}]}]},{"prompt":"旅途中的「錢事」與結帳習慣，你偏好哪種方式？","groups":[{"title":"日常開銷分帳","mode":"single","limit":null,"options":[{"key":"A","label":"公費制派","description":"每個人先繳固定金額到公費，交通、門票、吃飯統一從公費付，省事不計較！"},{"key":"B","label":"先墊後算記帳派","description":"大家輪流付款並隨手記帳，旅程最後依實際花費統一多退少補。"},{"key":"C","label":"日常分開算清派","description":"平時吃飯、買票希望各自付清，只有必要的共同開銷才分攤。"}]},{"title":"退稅湊單結帳","mode":"single","limit":null,"options":[{"key":"A","label":"湊單退稅合作派","description":"逛藥妝或商店差一點達到退稅門檻時，願意放同一籃一起結帳，事後再對明細分帳。"},{"key":"B","label":"不湊單購物派","description":"買東西寧可各買各的、各自排隊結帳，不想把發票混在一起算到頭昏。"}]}]},{"prompt":"出發前的準備階段，你比較接近哪一種？","groups":[{"title":"訊息回覆與決策速度","mode":"single","limit":null,"options":[{"key":"A","label":"秒回決策派","description":"看到訊息會積極回覆，有截止日就會在期限內表態，讓大家安排行程更順利。"},{"key":"B","label":"準時回覆派","description":"1～2 天內會回覆，需要考慮的事會先說一聲「我再想想」。"},{"key":"C","label":"需要提醒派","description":"平時訊息比較多，比較不容易注意到群組訊息，需要有人 @ 我，提醒我一下該做決定了。"},{"key":"D","label":"慎重考慮派","description":"決定前會研究很久、比較很多，不一定能馬上給答案。"}]},{"title":"願意負責的行前工作","mode":"multi","limit":3,"options":[{"key":"A","label":"訂機票與住宿","description":"願意負責比價、下訂和確認。"},{"key":"B","label":"查景點與餐廳","description":"願意蒐集資訊、整理清單給大家參考。"},{"key":"C","label":"規劃交通路線","description":"願意研究電車、轉乘和移動時間。"},{"key":"D","label":"語言與翻譯協助","description":"願意負責日文或英文溝通，或是翻譯 App 操作。"},{"key":"E","label":"記帳與收款整理","description":"願意整理共同開銷、處理分帳與收款。"},{"key":"F","label":"保險簽證與網路卡","description":"願意處理旅平險、入境登記、eSIM 等雜務。"},{"key":"G","label":"只負責配合派","description":"我不太擅長規劃，但會準時出現、認真參與，也願意幫忙跑腿。"}]}]},{"prompt":"早上出門準備與集合時間觀念，你屬於哪一種？","groups":[{"title":"出門準備時間","mode":"single","limit":null,"options":[{"key":"A","label":"秒出門派","description":"起床 15 分鐘內搞定，簡單整理就可以出發！"},{"key":"B","label":"標準整裝派","description":"約需要 30 分鐘，基本盥洗、穿搭完成就能出門。"},{"key":"C","label":"精心慢整裝派","description":"需要 1 小時以上整理頭髮、化妝與搭配，希望有充裕時間，被催會不開心。"}]},{"title":"集合時間觀念","mode":"single","limit":null,"options":[{"key":"A","label":"提前就位派","description":"約 9 點的話，8:50 就會在大廳等大家，最怕遲到或趕車！"},{"key":"B","label":"準時集合派","description":"約 9 點就是 9:00 整在飯店大廳準備好出發，不是 9:00 才開始穿鞋！"},{"key":"C","label":"彈性緩衝派","description":"約 9 點就是 9:00～9:15 出發也沒關係，出國放鬆不需要抓得太死。"},{"key":"D","label":"隨性佛系派","description":"沒趕車壓力的話不用特別訂集合時間，大家睡飽、準備好再傳訊息約出門就好！"}]}]},{"prompt":"睡覺時，你對房間環境有哪些要求？","groups":[{"title":"光線與聲音","mode":"single","limit":null,"options":[{"key":"A","label":"全黑靜音派","description":"房間要安靜、完全黑暗，一點聲音或燈光都會影響睡眠！"},{"key":"B","label":"微光淺眠派","description":"只要沒有太大的聲音，些微燈光也沒關係。"},{"key":"C","label":"聲音敏感派","description":"很在意室友打呼、說夢話或手機發出聲音。"},{"key":"D","label":"隨處好眠派","description":"不太挑聲音或燈光，倒下去就能睡著。"}]},{"title":"冷氣與溫度","mode":"single","limit":null,"options":[{"key":"A","label":"怕冷派","description":"特別怕冷，房間冷氣不要開太強。"},{"key":"B","label":"怕熱派","description":"特別怕熱，冷氣要維持較低溫度才睡得著。"},{"key":"C","label":"沒有特別要求","description":"普通室溫、普通環境就可以。"}]}]},{"prompt":"同房或同行時，你的生活習慣是？","groups":[{"title":"整潔與共用空間","mode":"single","limit":null,"options":[{"key":"A","label":"整齊歸位派","description":"東西用完要歸位，房間和浴室希望保持乾淨整齊。"},{"key":"B","label":"基本整潔派","description":"維持基本整潔就好，偶爾散亂可以接受。"},{"key":"C","label":"隨性擺放派","description":"不太在意東西怎麼擺，只要找得到就好。"},{"key":"D","label":"配合室友派","description":"看室友的習慣調整，大家舒服就好。"}]},{"title":"同房前先自首","mode":"multi","limit":3,"options":[{"key":"A","label":"打呼或磨牙派","description":"睡覺可能會有聲音，可能需要室友備耳塞。"},{"key":"B","label":"洗澡整裝久派","description":"洗澡、吹整、保養通常需要比較長的時間。"},{"key":"C","label":"行李散落派","description":"行李容易攤得到處都是，需要提醒收納。"},{"key":"D","label":"吸菸或電子菸派","description":"有吸菸習慣，需要吸菸區或吸菸房。"},{"key":"E","label":"睡前滑手機或玩手遊派","description":"睡前會滑手機、看影片、玩手遊或講電話，可能有光線或聲音。"},{"key":"F","label":"鬧鐘連環響派","description":"容易賴床或需要設好幾個鬧鐘才醒，可能吵到同房。"},{"key":"G","label":"晚歸夜行派","description":"習慣晚上出門或比較晚回房，進出房間可能會有聲音。"},{"key":"H","label":"愛小酌到很晚派","description":"喜歡晚上喝酒聊天，回房時間可能比較晚。"},{"key":"I","label":"沒什麼要提醒派","description":"沒有特別需要事先聲明的習慣。"}]}]},{"prompt":"行李物品界線與合照／社群分享界線，你比較接近哪一種？","groups":[{"title":"行李與物品共用界線","mode":"single","limit":null,"options":[{"key":"A","label":"界線清楚派","description":"自己的行李箱、隨身包與私人物品希望各自保管，不習慣互相借用或塞東西。"},{"key":"B","label":"救急可借派","description":"只要先問過、不影響彼此需求，臨時借用小物、充電器或分裝空間都沒關係。"},{"key":"C","label":"行李彈性派","description":"遇到裝不下或需要互相幫忙分擔行李／隨身物品時，只要講好都很願意互相支援。"},{"key":"D","label":"互相配合派","description":"對物品界線沒有特別在意，看當下狀況怎麼方便就怎麼來。"}]},{"title":"合照與社群發文界線","mode":"multi","limit":2,"options":[{"key":"A","label":"低調不入鏡派","description":"比較不想出現在別人的社群或合照裡，拍景或拍食物就好。"},{"key":"B","label":"發文先確認派","description":"如果要把有拍到旅伴的合照、側拍或限時動態發到社群，希望先給我看過或徵求同意。"},{"key":"C","label":"拍到我先問派","description":"只要畫面裡有拍到我（就算只是背影或側臉），發佈前都希望先跟我說一聲。"},{"key":"D","label":"照片隨意分享派","description":"只要不是太醜或太尷尬的照片，怎麼拍、要不要發限動都很隨意，不用特別問。"}]}]},{"prompt":"旅途中，你希望怎麼跟大家相處行動？","groups":[{"title":"","mode":"single","limit":null,"options":[{"key":"A","label":"全程團體同行派","description":"希望大家盡量一起行動，一起吃飯、逛街，享受團體旅行的氣氛！"},{"key":"B","label":"團體為主、保留兩人派","description":"以團體活動為主，但希望每天留一點跟另一半單獨約會或獨處的時間。"},{"key":"C","label":"彈性分組自由派","description":"可以接受分組行動，或各自自由活動 1～2 小時，再約時間地點集合。"},{"key":"D","label":"高度自由隨性派","description":"不用每天綁在一起，只要約好集合吃晚餐或回飯店時間，白天各自逛也很棒！"}]}]},{"prompt":"旅途中的獨處時間與數位／工作界線，你比較接近哪一種？","groups":[{"title":"個人獨處空間","mode":"single","limit":null,"options":[{"key":"A","label":"每日留白獨處派","description":"每天需要一點自己安靜待著、放空或分開走的時間，才能維持好狀態。"},{"key":"B","label":"全程陪伴同行派","description":"喜歡有人陪、有人聊，不太喜歡一個人落單或分開行動。"},{"key":"C","label":"偶爾獨處充電派","description":"大多數時間跟大家在一起，偶爾累了想自己獨處充個電再會合，這樣也很不錯！"},{"key":"D","label":"隨緣看當下派","description":"需不需要獨處沒有固定模式，看當天體力與心情決定。"}]},{"title":"回訊息與工作／數位界線","mode":"single","limit":null,"options":[{"key":"A","label":"隨時在線秒回派","description":"因為工作或個人習慣，需要保持隨時能聯繫、看訊息的狀態，看到就會盡快回覆，讓事情維持在掌握中。"},{"key":"B","label":"順手處理不影響大家派","description":"不打斷大家進行的活動前提下，看到訊息或工作通知會順手看、順手回，但不會刻意一直盯著螢幕。"},{"key":"C","label":"盡量遠離手機與工作派","description":"出國想好好抽離，少滑手機、少碰公事；除非緊急狀況，不然不想花時間回訊息或工作。"},{"key":"D","label":"徹底放空完全不管派","description":"這趟就是想徹底關機、完全不管工作跟訊息，能不看就不看，讓腦袋真正休息一下。"}]}]},{"prompt":"大家對行程有不同意見或起摩擦時，你希望怎麼處理？","groups":[{"title":"","mode":"multi","limit":2,"options":[{"key":"A","label":"主揪拍板派","description":"交由熟悉當地或擅長規劃的人決定，大家跟著走最省心。"},{"key":"B","label":"討論折衷派","description":"公開溝通、投票或各退一步找折衷方案。"},{"key":"C","label":"隨和配合派","description":"小事不計較、溫和表達意見，避免破壞氣氛。"},{"key":"E","label":"力挺隊友派","description":"另一半或好朋友跟其他旅伴意見不合時，會優先站在對方這邊支持。"}]}]},{"prompt":"行程遇到餐廳公休、景點關閉或下雨突變時，你的應變方式是？","groups":[{"title":"","mode":"single","limit":null,"options":[{"key":"A","label":"照衝不改派","description":"只要不是颱風天，撐傘、穿雨衣照樣按原定計畫走完；遇到公休就當場在附近找替代景點！"},{"key":"B","label":"室內轉換備案派","description":"希望出發前就先想好備案，遇到下雨或公休立刻改去百貨公司、美術館、水族館或咖啡廳！"},{"key":"C","label":"看情況微調配合派","description":"毛毛雨或小變動照常逛；如遇大雨或行程取消雖失落，仍會配合改去室內或吃大餐。"},{"key":"D","label":"回飯店耍廢派","description":"遇到大雨或突發狀況容易影響心情，出門又狼狽，乾脆回飯店泡湯、看電視、睡午覺等雨停！"}]}]},{"prompt":"旅途中的團隊分工、行李與身體提醒，你比較符合哪一種？","groups":[{"title":"團隊分工與行李習慣","mode":"multi","limit":null,"options":[{"key":"A","label":"導覽翻譯擔當派","description":"擅長找路、查交通、拍照或外語溝通，可以當團體裡的小幫手！"},{"key":"B","label":"體力與貼心照顧派","description":"願意幫忙搬行李、處理雜事，或陪伴照顧身體不舒服的旅伴。"},{"key":"C","label":"隨緣配合隊友派","description":"沒有特別擅長的專長分工，但願意互相照應、配合大家行動。"},{"key":"D","label":"專注自己行程派","description":"比較傾向顧好自己、不承擔太多團體分工壓力，大家各自獨立也 OK。"}]},{"title":"身體狀況與移動提醒","mode":"multi","limit":null,"options":[{"key":"A","label":"容易暈車、暈船或暈機","description":"搭乘長途巴士、山路或觀光船時需留意。"},{"key":"B","label":"過敏性鼻炎","description":"日本春季杉花粉季或乾燥空氣可能會比較辛苦。"},{"key":"C","label":"體力或腳力有限","description":"需要比較多休息時間，避免連續長時間步行。"},{"key":"D","label":"懼高症","description":"高空纜車、高樓展望台、高空遊樂設施會緊張。"},{"key":"E","label":"容易需要找化妝室","description":"平常比較常跑洗手間，長途搭車或逛街時再麻煩大家多留意一下。"},{"key":"F","label":"需要定時吃藥或有需注意的健康狀況","description":"細節請私下告知主揪。"},{"key":"G","label":"沒有特別需要提醒","description":"身體狀況良好，沒有特殊移動限制。"}]}]},{"prompt":"出國時，你有沒有「絕對不想錯過」的執著項目，以及這趟旅行的核心目的？","groups":[{"title":"絕對不想錯過的執著項目","mode":"multi","limit":4,"options":[{"key":"A","label":"必去景點執著派","description":"行程表上我特別期待的景點，會非常希望能順利踩點到，臨時取消會很失落！"},{"key":"B","label":"必吃美食執著派","description":"出發前鎖定好特別想吃的餐廳或名店，會非常希望能順利吃到！"},{"key":"C","label":"必買戰利品執著派","description":"出發前鎖定好必買的限定商品或藥妝家電，沒買到會很可惜！"},{"key":"D","label":"必拍美照執著派","description":"遇到想拍的風景或打卡點，希望有充足時間拍到滿意的照片才離開。"},{"key":"E","label":"佛系隨緣派","description":"都沒有特別執著，行程有走到就好，隨遇而安、配合大家最開心。"}]},{"title":"這趟旅行的核心目的","mode":"single","limit":null,"options":[{"key":"A","label":"充電放空派","description":"想暫離日常壓力與忙碌節奏，好好休息、睡飽與放鬆身心。"},{"key":"B","label":"探索體驗派","description":"想看不同的風景、文化或新事物，體驗平常少有的活動。"},{"key":"C","label":"吃喝買爽派","description":"想把重心放在美食與購物採買，吃好料、搶戰利品最開心。"},{"key":"D","label":"陪伴感情派","description":"比起去哪裡，更重視跟同行的人一起相處、留下共同回憶。"}]}]},{"prompt":"旅伴默契與旅行小習慣，你比較接近哪一種？","groups":[{"title":"希望旅伴的特質","mode":"multi","limit":3,"options":[{"key":"A","label":"準時守約派","description":"希望大家準時集合，讓行程順順進行。"},{"key":"B","label":"正面樂觀派","description":"遇到狀況時，希望大家保持好心情、一起想辦法解決。"},{"key":"C","label":"帳目清楚派","description":"希望金錢往來透明清楚，分帳與還款都不拖延。"},{"key":"D","label":"共同參與派","description":"希望大家都能一起做功課、一起分擔準備工作。"},{"key":"E","label":"情緒穩定派","description":"希望累了或餓了也能好好溝通，不把情緒帶給旅伴。"},{"key":"F","label":"說到做到派","description":"行程確定後希望不要臨時變卦，有變動先跟大家說一聲。"},{"key":"G","label":"整潔安靜派","description":"同房時希望保持整潔，夜晚盡量安靜、互相體諒。"},{"key":"H","label":"兼顧大家派","description":"拍照或自由活動時，希望顧及大家的時間，不要讓人等太久。"},{"key":"I","label":"自有分寸派","description":"希望吸菸、飲酒都有分寸，不影響同行的人。"},{"key":"J","label":"行蹤透明派","description":"自由活動或分組時，希望先說一聲，保持聯絡暢通。"},{"key":"K","label":"沒有特別要求","description":"我的彈性很高，沒有特別在意的默契。"}]},{"title":"我的旅行小習慣","mode":"multi","limit":5,"options":[{"key":"A","label":"慢條斯理派","description":"動作比較慢，出門前需要多一點緩衝時間。"},{"key":"B","label":"慎重思考派","description":"做決定前會想很久，需要多一點時間考慮。"},{"key":"C","label":"逛到忘我派","description":"看到喜歡的東西容易多買幾樣，需要預留購物時間。"},{"key":"D","label":"拍照記錄派","description":"很愛記錄旅程，拍照時需要多一點時間。"},{"key":"E","label":"體力節能派","description":"需要適時休息、補充體力，才能玩得更久。"},{"key":"F","label":"吃飽開心派","description":"餓了或累了心情會受影響，先吃點東西就會好很多。"},{"key":"G","label":"容易迷路派","description":"容易迷路或分不清方向，需要地圖或同伴帶路。"},{"key":"H","label":"健忘掉物派","description":"經常忘記或弄丟隨身物品（如手機、票券、雨傘），需要旅伴偶爾提醒。"},{"key":"I","label":"爆買塞滿派","description":"會買較多衣物用品，或行李箱一定要預留空間裝戰利品與伴手禮。"},{"key":"J","label":"行程焦慮派","description":"遇到延誤、排隊或變數容易緊張，需要明確備案才安心。"},{"key":"K","label":"沒有特別需要提醒","description":"目前沒有特別需要旅伴提醒的地方。"}]}]}]}];
+const ICONS = {"0-0": "🏨", "0-1": "🛏️", "0-2": "🧳", "1-0": "🏙️", "1-1": "🎡", "1-2": "🚆", "1-3": "🌸", "1-4": "🌤️", "2-0": "🍱", "2-1": "🍜", "2-2": "🍽️", "3-0": "🛍️", "3-1": "🎁", "3-2": "🛒", "4-0": "🌅", "4-1": "🗺️", "5-0": "💳", "5-1": "💴", "5-2": "📋", "5-3": "⏰", "5-4": "🌙", "5-5": "🏠", "5-6": "📸", "5-7": "💑", "5-8": "🧘", "5-9": "💬", "5-10": "🌧️", "5-11": "🤝", "5-12": "🎯", "5-13": "✨"};
+const DESTINATIONS = [{"name": "東京（市區）", "area": "東京都", "tags": ["urban", "shopping", "art", "food", "theme", "transit", "night", "cafe", "scenic", "market", "anime", "show", "spring", "autumn", "crowded"], "desc": "百貨商圈、潮流購物、動漫 IP 聖地、展望台、展覽與多元美食集中，適合喜歡熱鬧、選擇多、行程彈性高的人。", "strong": ["urban", "shopping", "anime"]}, {"name": "東京市區＋神奈川（箱根）", "area": "東京＋箱根", "tags": ["urban", "shopping", "art", "food", "theme", "transit", "night", "onsen", "mountain", "scenic", "relax", "lake", "rail", "nature", "anime", "autumn"], "desc": "先享受東京購物、美食與都市景點，再到箱根泡溫泉、看山湖景；適合想把城市探索與自然放鬆一次兼顧的人。", "strong": ["urban", "onsen"]}, {"name": "京都", "area": "京都府", "tags": ["history", "temple", "art", "garden", "culture", "walk", "cafe", "food", "quiet", "craft", "market", "spring", "autumn", "crowded"], "desc": "寺院神社、古街、庭園、春櫻秋楓與傳統文化密度高，適合喜歡歷史建築、文化體驗、散步與拍照的人。", "strong": ["history", "temple", "culture", "spring", "autumn"]}, {"name": "大阪", "area": "大阪府", "tags": ["urban", "shopping", "food", "night", "theme", "market", "transit", "anime", "sports", "summer", "crowded"], "desc": "美食、商店街、百貨、主題樂園與娛樂設施豐富，整體氣氛熱鬧，適合重視吃喝、購物與城市娛樂的人。", "strong": ["food", "urban", "theme"]}, {"name": "奈良", "area": "奈良縣", "tags": ["history", "temple", "nature", "walk", "quiet", "culture", "animal", "spring", "autumn", "crowded"], "desc": "古寺、歷史遺跡、公園與自然景色交織，步調相對悠閒，適合喜歡文化古蹟、散步與自然的人。", "strong": ["history", "temple"]}, {"name": "箱根", "area": "神奈川縣", "tags": ["onsen", "mountain", "nature", "scenic", "relax", "rail", "lake", "quiet", "art", "autumn"], "desc": "溫泉旅館、山林、湖景、纜車與觀光交通體驗突出，適合想放慢步調、享受景觀與泡湯的人。", "strong": ["onsen", "mountain"]}, {"name": "橫濱", "area": "神奈川縣", "tags": ["urban", "coast", "shopping", "food", "art", "night", "cafe", "transit", "scenic", "theme", "sports", "show", "summer"], "desc": "港灣夜景、購物商場、演唱會場館、特色建築與餐飲選擇兼具，適合喜歡城市便利又想看海港風景的人。", "strong": ["night", "coast"]}, {"name": "鎌倉＋江之島", "area": "神奈川縣", "tags": ["history", "temple", "coast", "nature", "walk", "cafe", "scenic", "quiet", "culture", "spring", "summer", "anime", "crowded"], "desc": "寺社古街、海岸、江之島景觀與特色咖啡店兼具，適合喜歡文化散步、海景與悠閒小旅行的人。", "strong": ["temple", "coast"]}, {"name": "札幌＋小樽", "area": "北海道", "tags": ["food", "seafood", "shopping", "cool", "snow", "coast", "nature", "market", "relax", "dry", "scenic", "craft", "night", "summer", "winter", "adventure"], "desc": "海鮮、甜點、在地市場、夏季花海、冬季雪祭與小樽港町風景兼具，適合美食與四季分明氣候愛好者。", "strong": ["food", "seafood", "snow", "winter"]}, {"name": "金澤", "area": "石川縣", "tags": ["history", "art", "garden", "food", "seafood", "culture", "quiet", "walk", "craft", "market", "autumn", "winter"], "desc": "兼六園、傳統茶屋街、工藝與美術文化，加上海鮮美食，適合偏好精緻文化、庭園與地方特色的人。", "strong": ["art", "garden", "craft"]}, {"name": "福岡", "area": "福岡縣", "tags": ["food", "urban", "shopping", "coast", "market", "night", "relax", "transit", "seafood", "sports", "show", "summer"], "desc": "拉麵、屋台、海鮮與購物商圈集中，城市尺度相對好掌握，適合美食優先、喜歡便利又不想太奔波的人。", "strong": ["food", "market"]}, {"name": "神戶＋有馬溫泉", "area": "兵庫縣", "tags": ["food", "coast", "urban", "onsen", "mountain", "cafe", "scenic", "relax", "night", "shopping", "history", "winter"], "desc": "港灣景色、洋風街區、甜點與餐飲，加上有馬溫泉與冬季光之祭典，適合想兼顧城市風景、美食與溫泉放鬆的人。", "strong": ["onsen", "food"]}, {"name": "日光", "area": "栃木縣", "tags": ["history", "temple", "nature", "mountain", "scenic", "walk", "quiet", "cool", "onsen", "lake", "dry", "autumn"], "desc": "世界遺產神社寺院、秋楓山林與瀑布景觀兼具，適合喜歡歷史文化、自然風景與稍有移動距離的旅人。", "strong": ["temple", "nature", "autumn"]}, {"name": "沖繩", "area": "沖繩縣", "tags": ["coast", "warm", "relax", "nature", "seafood", "scenic", "quiet", "animal", "food", "market", "summer", "adventure", "peace", "island"], "desc": "海灘、海岸景色、水上活動與離島度假氛圍鮮明，適合偏好溫暖天氣、海景、戶外冒險與慢活節奏的人。", "strong": ["coast", "warm", "nature", "adventure"]}, {"name": "高山＋白川鄉", "area": "岐阜縣", "tags": ["history", "nature", "mountain", "cool", "snow", "quiet", "culture", "walk", "scenic", "craft", "market", "onsen", "dry", "autumn", "winter"], "desc": "傳統街景、合掌聚落與山村風光突出，適合喜歡古建築、自然景色、涼爽氣候與特色小鎮的人。", "strong": ["history", "mountain", "snow", "winter"]}, {"name": "名古屋", "area": "愛知縣", "tags": ["urban", "food", "shopping", "history", "theme", "transit", "art", "temple", "anime", "sports"], "desc": "城市購物、名古屋美食、吉卜力公園、城堡與博物館，加上周邊主題景點，適合想要都市機能與多樣活動的人。", "strong": ["food", "theme"]}, {"name": "廣島＋宮島", "area": "廣島縣", "tags": ["history", "temple", "coast", "food", "seafood", "scenic", "walk", "culture", "peace", "island", "spring", "autumn"], "desc": "嚴島神社海上鳥居、原爆圓頂和平紀念公園與瀬戸內海島嶼風光兼具，適合重視歷史意義、海景與在地美食的人。", "strong": ["history", "peace", "island"]}, {"name": "瀨戶內海跳島（直島・小豆島）", "area": "香川縣・岡山縣", "tags": ["art", "coast", "nature", "quiet", "walk", "scenic", "relax", "cafe", "island", "craft"], "desc": "美術館建築、草間彌生南瓜、橄欖公園與慢步調海島生活，適合喜歡藝術設計、秘境小島與放空散步的人。", "strong": ["art", "island", "quiet"]}];
+const OPTION_TAGS = {"0-0-0":{"A":["transit","urban"],"B":["market","food"],"C":["onsen","relax","scenic"],"D":["food","cafe"]},"0-1-0":{"A":["quiet","relax"],"B":["quiet","relax"],"C":["relax"],"D":["relax"],"E":["relax"],"F":["urban"],"G":["transit"],"I":["transit"]},"0-2-0":{"A":["transit","urban"],"B":["transit"],"C":["onsen","scenic","relax"],"D":[]},"1-0-0":{"A":["urban","night"],"B":["quiet","market","walk"],"C":["temple","history"],"D":["history","garden","culture"],"E":["coast","scenic"],"F":["mountain","nature","lake"],"G":["snow","cool","winter"],"H":["art"],"I":["night","food","market"],"J":["island","adventure","nature"],"K":[]},"1-1-0":{"A":["theme"],"B":["culture","scenic"],"C":["culture","show"],"D":["craft"],"E":["walk","nature"],"F":["rail","scenic"],"G":["animal"],"H":["craft","food"],"I":["onsen","relax"],"J":["cafe"],"K":[]},"1-2-0":{"A":["urban","transit"],"B":["transit"],"C":["scenic","nature"],"D":["island","adventure","nature"]},"1-2-1":{"A":["crowded"],"B":[],"C":["!crowded"],"D":["!crowded"]},"1-3-0":{"A":["spring","scenic"],"B":["summer","scenic"],"C":["autumn","scenic"],"D":["winter","snow","cool"],"E":[]},"1-3-1":{"A":["anime","urban","shopping"],"B":["shopping","urban","night"],"C":["show","urban","art"],"D":["sports","urban"],"E":["culture","night","history"],"F":["peace","history"],"G":["adventure","nature","mountain","coast"],"H":["rail","scenic"],"I":[]},"1-4-0":{"A":["warm","coast","summer"],"B":["warm","scenic"],"C":["cool","autumn"],"D":["cool","snow","winter"]},"1-4-1":{"A":["dry"],"B":[],"C":["warm"],"D":["warm","coast"]},"2-0-0":{"A":["food"],"B":["food","urban"],"C":["food","market"],"D":["food","transit"]},"2-0-1":{"A":["food","night"],"B":["food"],"C":["transit"],"D":["transit","urban"]},"2-1-0":{"A":["food"],"B":["food"],"C":["food"],"D":["seafood","food","coast"],"E":["food"],"F":["food","urban"],"G":["food"],"H":["cafe"],"I":["cafe"],"J":["night","food"],"K":[]},"2-2-0":{"A":["food"],"B":["urban","food"],"C":["food","transit"],"D":["food"],"E":["food","market"],"F":["food","urban"]},"2-2-1":{"A":[],"B":["!seafood"],"C":[],"D":[],"E":["food"],"F":["seafood","food"],"G":[],"H":[],"I":[],"J":[],"K":["food"],"L":["food"],"M":[]},"3-0-0":{"A":["shopping","urban"],"B":["shopping","urban"],"C":["shopping","craft","art"],"D":["shopping","night"],"E":["market","food"],"F":["shopping","urban"],"G":[]},"3-1-0":{"A":["shopping","urban"],"B":["shopping","urban"],"C":["shopping","urban"],"D":["market","food"],"E":["craft","art"],"F":["anime","shopping","urban"],"G":[]},"3-2-0":{"A":["shopping","market"],"B":["shopping","urban"],"C":["shopping","urban"]},"3-2-1":{"A":["shopping","urban"],"B":["shopping"],"C":[]},"4-0-0":{"A":["urban","transit"],"B":["transit","scenic"],"C":["relax","quiet"],"D":["relax","quiet"]},"4-0-1":{"A":["walk","nature"],"B":["walk"],"C":["transit","urban","!walk"],"D":["relax","quiet","!walk"]},"4-1-0":{"A":["urban","transit"],"B":["scenic","walk"],"C":["relax","quiet"],"D":["relax"]},"5-0-0":{"A":["market","transit"],"B":["urban","transit"],"C":["onsen","relax"],"D":["onsen","urban","scenic"]},"5-0-1":{"A":["urban","transit"],"B":["shopping","onsen"],"C":["urban","transit"],"D":["quiet","relax"]},"5-1-0":{"A":["urban","food"],"B":["urban","transit"],"C":["urban"]},"5-1-1":{"A":["shopping","urban"],"B":["shopping"]},"5-2-0":{"A":["urban","transit"],"B":["transit"],"C":["quiet","relax"],"D":["quiet","relax"]},"5-2-1":{"A":["urban","transit"],"B":["food","market"],"C":["transit","scenic"],"D":["urban","culture"],"E":["urban","shopping"],"F":["transit"],"G":["relax"]},"5-3-0":{"A":["urban","transit"],"B":["transit"],"C":["relax","quiet"]},"5-3-1":{"A":["transit"],"B":["transit"],"C":["relax"],"D":["relax","quiet"]},"5-4-0":{"A":["quiet","relax"],"B":["quiet"],"C":["quiet","relax"],"D":["quiet","relax"]},"5-4-1":{"A":["warm","summer"],"B":["cool","dry"],"C":[]},"5-5-0":{"A":["quiet","relax"],"B":["quiet"],"C":["urban"],"D":["quiet","relax"]},"5-5-1":{"A":["quiet","relax"],"B":["quiet","relax"],"C":["quiet"],"D":["night"],"E":["urban","night"],"F":["urban","night"],"G":["night","food"],"H":["night"],"I":[]},"5-6-0":{"A":["quiet"],"B":["transit"],"C":["transit","shopping"],"D":["quiet","relax"]},"5-6-1":{"A":["quiet"],"B":["quiet"],"C":["scenic","art"],"D":["scenic","urban"]},"5-7-0":{"A":["transit","urban"],"B":["transit"],"C":["scenic","quiet"],"D":["quiet","relax"]},"5-8-0":{"A":["quiet","relax"],"B":["urban","night"],"C":["quiet","relax"],"D":["relax"]},"5-8-1":{"A":["transit"],"B":["transit"],"C":["relax","quiet"],"D":["urban"]},"5-9-0":{"A":["urban","transit"],"B":["urban","culture"],"C":["quiet","relax"],"E":["quiet","relax"]},"5-10-0":{"A":["adventure","scenic"],"B":["urban","art"],"C":["transit","urban"],"D":["onsen","relax"]},"5-11-0":{"A":["urban","transit"],"B":["walk","nature"],"C":["transit"],"D":["quiet","relax"]},"5-11-1":{"A":["!adventure","!rail"],"B":["!spring"],"C":["!walk","!mountain","!adventure"],"D":["!mountain"],"E":["transit"],"F":[],"G":[]},"5-12-0":{"A":["scenic","culture"],"B":["food"],"C":["shopping"],"D":["art","scenic"],"E":[]},"5-12-1":{"A":["onsen","relax","quiet"],"B":["adventure","nature","culture","scenic"],"C":["food","shopping","urban"],"D":["relax","cafe"]},"5-13-0":{"A":["transit"],"B":["quiet","relax"],"C":["urban","transit"],"D":["urban","culture"],"E":["quiet","relax"],"F":["transit"],"G":["quiet","relax"],"H":["transit"],"I":["night"],"J":["transit"],"K":[]},"5-13-1":{"A":["relax","quiet"],"B":["relax"],"C":["shopping"],"D":["art","scenic"],"E":["relax","quiet"],"F":["food"],"G":["transit"],"H":["transit"],"I":["shopping","market"],"J":["transit","urban"],"K":[]}};
+const GROUP_WEIGHT = {"0-0-0": 0.48, "0-1-0": 0.22, "0-2-0": 0.42, "1-0-0": 1.35, "1-1-0": 1.12, "1-2-0": 0.55, "1-2-1": 0.72, "1-3-0": 1.0, "1-3-1": 1.05, "1-4-0": 0.78, "1-4-1": 0.38, "2-0-0": 0.58, "2-0-1": 0.32, "2-1-0": 0.92, "2-2-0": 0.3, "2-2-1": 0.3, "3-0-0": 0.95, "3-1-0": 0.82, "3-2-0": 0.35, "3-2-1": 0.18, "4-0-0": 0.45, "4-0-1": 0.62, "4-1-0": 0.38, "5-0-0": 0.55, "5-0-1": 0.28, "5-1-0": 0.16, "5-1-1": 0.16, "5-2-0": 0.18, "5-2-1": 0.18, "5-3-0": 0.22, "5-3-1": 0.18, "5-4-0": 0.22, "5-4-1": 0.28, "5-5-0": 0.18, "5-5-1": 0.2, "5-6-0": 0.16, "5-6-1": 0.16, "5-7-0": 0.3, "5-8-0": 0.2, "5-8-1": 0.12, "5-9-0": 0.18, "5-10-0": 0.34, "5-11-0": 0.2, "5-11-1": 0.38, "5-12-0": 0.62, "5-12-1": 0.5, "5-13-0": 0.12, "5-13-1": 0.2};
+const EXCLUSIVE = {"1-0-0":{"K":"*"},"1-1-0":{"K":"*"},"1-3-0":{"E":"*"},"1-3-1":{"I":"*"},"2-1-0":{"K":"*"},"2-2-1":{"K":["L"],"L":["K"],"M":"*"},"3-0-0":{"G":"*"},"3-1-0":{"G":"*"},"5-2-1":{"G":"*"},"5-5-1":{"I":"*"},"5-11-1":{"G":"*"},"5-12-0":{"E":"*"},"5-13-0":{"K":"*"},"5-13-1":{"K":"*"}};
+
+// 16 型旅遊人格定義（4 大二元維度：E/I 向外探索vs慢活充電、J/P 計畫秩序vs隨性彈性、Q/V 講究品質vs務實隨和、T/S 同行連結vs自主空間）
+const PERSONALITY_16 = {
+  "EJQT": { name:"完美領航員", tagline:"精準攻略・質感滿載・帶大家一起玩到最好", desc:"對新風景與體驗充滿熱情，行前習慣把路線、餐廳與備案都排得井井有條，同時講究住宿與美食品質，是團體中最可靠的靈魂領隊。", strengths:["行前功課細緻、動線超順","兼顧體驗豐富度與質感","樂於照顧團隊並分享好風景"] },
+  "EJQS": { name:"質感策展家", tagline:"高效踩點・美學講究・保有自己的完美節奏", desc:"喜歡有計畫地探索城市、建築、展覽與精緻美食，同時清楚自己需要的空間與界線；只要先對齊行程，各自留白也玩得超盡興。", strengths:["行程效率高、品味出眾","不拖泥帶水、界線清楚","能精準安排高品質的獨享體驗"] },
+  "EJVT": { name:"特種兵隊長", tagline:"早出晚歸・CP值王者・大家一起衝就對了", desc:"體力在線、行動力超強，喜歡把時間花在刀口上，用最划算的預算解鎖最多景點與在地美食，是熱血團體旅行的最佳發動機。", strengths:["行程排好排滿、執行力強","很懂找高 CP 美食與路線","能帶動團隊活力與參與感"] },
+  "EJVS": { name:"效率獨行俠", tagline:"清單快狠準・精打細算・自由穿梭各城市", desc:"習慣自己掌握時間表與預算，進店快狠準、不愛排隊瞎逛；與人同行時尊重彼此界線，分組自由活動也能把整天安排得超充實。", strengths:["規劃清楚、不愛浪費時間","預算與行程掌控力極佳","獨立性高、不需要別人操心"] },
+  "EPQT": { name:"享樂冒險家", tagline:"隨性挖寶・質感至上・跟對人哪裡都好玩", desc:"熱愛探索新鮮事物與特色店家，不想被死板時間表綁住，遇到好餐廳或好飯店願意砸預算享受，也超喜歡跟旅伴一起分享驚喜。", strengths:["對新奇體驗接受度超高","懂得即時享受美食與氛圍","能讓團體旅行充滿驚喜感"] },
+  "EPQS": { name:"風格漫遊者", tagline:"不設限探索・審美在線・保留獨處呼吸感", desc:"喜歡跟著感覺穿梭在巷弄、古著店、咖啡廳或藝術展之間，對品質有自己的堅持，但也需要足夠的自主空間來慢慢感受城市。", strengths:["審美敏銳、愛發掘小眾角落","不被行程表綁架、節奏自在","尊重彼此空間、相處零壓力"] },
+  "EPVT": { name:"熱血探險隊", tagline:"隨遇而安・什麼都想試・氣氛最嗨神隊友", desc:"好奇心爆棚、彈性又大，遇到迷路或公休都能當成旅途插曲笑著解決；對吃住不挑剔，只要跟大家在一起玩得開心就超滿足。", strengths:["應變力強、不容易焦慮","隨和好相處、包容度高","擅長把突發狀況變成笑點"] },
+  "EPVS": { name:"自由背包客", tagline:"輕裝上陣・隨性探索・想去哪就走去哪", desc:"喜歡沒有框架的探索感，預算務實、說走就走，不怕臨時改行程；即使跟朋友出國，也享受保有自己節奏與獨處時間的自由。", strengths:["適應力超強、裝備精簡","決策果斷、不糾結小事","最能享受未知與獨立感"] },
+  "IJQT": { name:"安心管家", tagline:"節奏溫柔・住好睡好・把大家照顧得妥妥的", desc:"出國重視休息與品質，喜歡事前把交通、飯店和餐飲訂好，減少臨場奔波與焦慮，讓同行的人都能在舒服的節奏裡好好放鬆。", strengths:["細心周到、注重生活品質","提前準備好、旅途超安心","懂得體貼每個人的體力與需求"] },
+  "IJQS": { name:"精品慢旅家", tagline:"精選重點・優雅留白・不趕路的高質感假期", desc:"寧可一天只去 1～2 個真正喜歡的地方，也要住得舒適、吃得精緻、睡得飽；清楚自己的作息與邊界，是把「度假感」做到極致的旅人。", strengths:["節奏從容、不盲目跟風","注重睡眠與環境舒適度","懂得替旅程保留呼吸空間"] },
+  "IJVT": { name:"穩健協調者", tagline:"有條不紊・務實貼心・最讓人放心的隊友", desc:"喜歡穩定的行程與清楚的預算規劃，不追求豪華浮誇，但求整趟平順、準時又沒有摩擦，是團體中最能穩定軍心的好夥伴。", strengths:["守時守約、金錢觀念清楚","樂於溝通協調、顧及大家","讓整趟旅行平穩順暢零雷點"] },
+  "IJVS": { name:"極簡規劃師", tagline:"簡單俐落・安靜充電・照自己的步調休息", desc:"出國是為了逃離日常混亂，因此會把必要的大方向與預算先定好，保留充裕的放空與個人時間，不愛無意義的奔波與社交消耗。", strengths:["頭腦清楚、安排簡潔高效","界線分明、尊重他人隱私","擅長為自己創造安靜充電時光"] },
+  "IPQT": { name:"療癒度假客", tagline:"慢活放空・溫泉美食・一起耍廢最幸福", desc:"比起踩點，更在乎睡到自然醒、泡湯、喝咖啡和吃頓好料；只要跟重要的人在一起，就算一整天只待在飯店或海邊也覺得超值得。", strengths:["氣氛溫柔、不製造催促壓力","很懂挑選放鬆又舒服的體驗","能讓身邊的人也跟著慢下來"] },
+  "IPQS": { name:"森系獨處派", tagline:"安靜慢活・品味生活・沉浸在自己的小宇宙", desc:"偏好清幽小鎮、自然景觀或舒服的咖啡廳，不愛人擠人與趕行程，願意為好品質多花一點，並需要足夠的獨處時間好好充電。", strengths:["情緒穩定、不愛擁擠喧囂","注重感受與內在平靜","擅長享受一個人的美好時光"] },
+  "IPVT": { name:"隨緣神隊友", tagline:"好相處配合・不計較・跟著大家一起開心", desc:"沒有太多執著與禁忌，覺得出國最重要的是氣氛輕鬆、大家開心；無論去哪裡、吃什麼都願意配合，是最容易揪團的和平使者。", strengths:["配合度滿分、完全不難搞","不容易因小事計較或生氣","能有效潤滑團體相處氣氛"] },
+  "IPVS": { name:"佛系放空家", tagline:"不趕不搶・隨心所欲・真正的無壓力旅行", desc:"對景點、行程與花費都沒有太多堅持，只想遠離工作與手機、睡飽放空；自己能自在行動，也不會強求別人一定要配合自己。", strengths:["心態超鬆弛、零得失心","完全不給旅伴任何壓力","最適合來一場純粹的放空旅行"] }
+};
+
+let flat = [];
+DATA.forEach((s,si)=>s.questions.forEach((q,qi)=>flat.push({s,si,q,qi})));
+let index=0, answers={};
+let quizDone=false, currentPage='home', userName='', activeRecordId='';
+const DATA_SIG=(()=>{const str=JSON.stringify(DATA.map(s=>[s.title,s.questions.map(q=>[q.prompt,q.groups.map(g=>[g.title,g.mode,g.limit||0,g.options.map(o=>[o.key,o.label,o.description])])])]));let h=5381;for(let i=0;i<str.length;i++)h=((h*33)^str.charCodeAt(i))>>>0;return h.toString(36).padStart(6,'0').slice(0,6);})();
+const $=id=>document.getElementById(id);
+
+function startQuiz(){if(quizDone){showResults();return;}if(!userName){$('quizUserName').value='';showPage('nameStep');$('quizUserName').focus();return;}showPage('quiz');renderQuestion();}
+function confirmNameAndStart(){
+ const value=$('quizUserName').value.trim();
+ if(!value){notify('請先輸入名字或暱稱喔！');$('quizUserName').focus();return;}
+ userName=value.slice(0,30);quizDone=false;activeRecordId='';saveProgress();showPage('quiz');renderQuestion();
+}
+function keyFor(i,g){return i+'_'+g}
+function selectedFor(i,g){return answers[keyFor(i,g)]||[]}
+function allGroupsAnswered(item,i){return item.q.groups.every((g,gi)=>selectedFor(i,gi).length>0)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function groupRuleLabel(g){if(g.mode==='single')return '單選 1 項';return g.limit?`可複選，最多 ${g.limit} 項`:'可複選';}
+
+function renderQuestion(){
+ const item=flat[index], q=item.q;
+ $('sectionName').textContent=item.s.title;
+ $('qCount').textContent=`本分類第 ${item.qi+1} 題`;
+ $('questionText').textContent=q.prompt;
+ const icon=ICONS[`${item.si}-${item.qi}`]||'✿';
+ $('questionArt').innerHTML=`<div class="art-orbit"></div><div class="art-spark spark-a">✦</div><div class="art-spark spark-b">✧</div><div class="art-emoji">${icon}</div><div class="art-caption">${escapeHtml(item.s.title)}</div>`;
+ if(q.groups.length===1){
+  const g=q.groups[0];
+  $('questionHint').textContent=g.mode==='single'?'請選擇 1 項':(g.limit?`可複選，最多 ${g.limit} 項`:'可複選');
+ } else if(q.groups.every(g=>g.mode==='single')){
+  $('questionHint').textContent=`各類單選 1 項（共必選 ${q.groups.length} 項）`;
+ } else {
+  $('questionHint').textContent=q.groups.map(g=>`${g.title}：${groupRuleLabel(g)}`).join('　·　');
+ }
+ $('groups').innerHTML='';
+ q.groups.forEach((g,gi)=>{
+  const wrap=document.createElement('div');wrap.className='group';
+  if(g.title){
+   const t=document.createElement('div');t.className='group-title';
+   t.innerHTML=`<span>${escapeHtml(g.title)}</span><span class="group-badge">${groupRuleLabel(g)}</span>`;
+   wrap.appendChild(t);
+  }
+  const opts=document.createElement('div');opts.className='options '+(g.mode==='multi'?'multi':'');
+  g.options.forEach(o=>{
+   const chosen=selectedFor(index,gi).includes(o.key);
+   const b=document.createElement('button');b.type='button';b.className='option'+(chosen?' selected':'');
+   b.setAttribute('aria-pressed',chosen?'true':'false');
+   b.innerHTML=`<span class="mark">${chosen?'✓':''}</span><span class="opt-copy"><span class="opt-head">${o.key}. ${escapeHtml(o.label)}</span><span class="opt-desc">${escapeHtml(o.description||'')}</span></span>`;
+   b.onclick=()=>choose(gi,o.key,g);opts.appendChild(b);
+  });
+  wrap.appendChild(opts);
+  const exclusive=EXCLUSIVE[`${item.si}-${item.qi}-${gi}`]||{};
+  const hasExclusiveSelected=selectedFor(index,gi).some(k=>Object.prototype.hasOwnProperty.call(exclusive,k));
+  if(hasExclusiveSelected){const hint=document.createElement('div');hint.className='exclusive-hint';hint.textContent='已選擇此項，其他選項將自動取消。';wrap.appendChild(hint);}
+  if(g.mode==='multi'&&g.limit){const note=document.createElement('div');note.className='limit-note';note.textContent=`已選 ${selectedFor(index,gi).length} / 最多 ${g.limit} 項`;wrap.appendChild(note);}
+  $('groups').appendChild(wrap);
+ });
+ $('progressText').textContent=`第 ${index+1} / ${flat.length} 題`;
+ const pct=Math.round(index/flat.length*100);$('progressPct').textContent=pct+'%';$('progressBar').style.width=pct+'%';
+ $('nextBtn').textContent=index===flat.length-1?'完成測驗 ✓':'下一題 →';
+ $('toast').textContent='';
+ saveProgress();
+}
+
+function choose(gi,key,g){
+ const k=keyFor(index,gi), cur=selectedFor(index,gi).slice();
+ if(g.mode==='single'){answers[k]=[key];}
+ else{
+  const pos=cur.indexOf(key);
+  if(pos>=0)cur.splice(pos,1);
+  else{
+   const item=flat[index],ex=EXCLUSIVE[`${item.si}-${item.qi}-${gi}`]||{};
+   if(ex[key]){
+    const conflicts=ex[key];
+    answers[k]=conflicts==='*'?[key]:cur.filter(x=>!conflicts.includes(x)).concat(key);
+    renderQuestion();return;
+   }
+   Object.keys(ex).forEach(noneKey=>{if(ex[noneKey]==='*'||ex[noneKey].includes(key)){const i=cur.indexOf(noneKey);if(i>=0)cur.splice(i,1);}});
+   if(g.limit&&cur.length>=g.limit){notify(`這題最多只能選 ${g.limit} 項喔！`);return;}
+   cur.push(key);
+  }
+  answers[k]=cur;
+ }
+ renderQuestion();
+}
+
+function nextQuestion(){
+ const item=flat[index];
+ if(!allGroupsAnswered(item,index)){
+  const missing=item.q.groups.map((g,gi)=>gi).filter(gi=>!selectedFor(index,gi).length);
+  const msg=item.q.groups.length>1?`還有 ${missing.length} 個小題尚未作答，請完成標示的項目再繼續喔！`:'這題還沒有作答，請先選擇再繼續喔！';
+  $('toast').textContent=msg;notify(msg);
+  const boxes=[...$('groups').children];
+  boxes.forEach((el,gi)=>el.classList.toggle('group-missing',missing.includes(gi)));
+  const first=boxes[missing[0]];if(first&&first.scrollIntoView)first.scrollIntoView({behavior:'smooth',block:'center'});
+  return;
+ }
+ if(index<flat.length-1){index++;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
+ else showResults();
+}
+function previousQuestion(){if(index>0){index--;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}else{showPage('home');}}
+
+const PAGES=['home','nameStep','quiz','results','mates','comparison'];
+function showPage(name){
+ PAGES.forEach(p=>{const el=$(p);if(el)el.classList.toggle('hidden',p!==name);});
+ currentPage=name;
+ $('topHomeBtn').classList.toggle('hidden',name==='home');
+ $('topCopyQuestionBtn').classList.toggle('hidden',name==='home');
+ const pageTitles={home:'日本旅行個性研究所｜TRAVEL MATCH LAB',nameStep:'開始測驗｜日本旅行個性研究所',quiz:'旅行個性測驗｜日本旅行個性研究所',results:'你的旅行人格與目的地配對報告｜日本旅行個性研究所',mates:'匯入旅伴',comparison:'旅伴綜合比較報告'};
+ document.title=pageTitles[name]||pageTitles.home;
+ if(name==='home')refreshHome();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome(){showPage('home');}
+function openMates(){ensureSelf();showPage('mates');showRoster();}
+function viewMyResult(){if(quizDone)showResults();else startQuiz();}
+function refreshHome(){
+ const answered=Object.keys(answers).length>0;
+ const startBtn=$('startBtn'),viewBtn=$('viewResultBtn'),resetBtn=$('resetBtn');
+ if(quizDone){startBtn.classList.add('hidden');viewBtn.classList.remove('hidden');resetBtn.classList.remove('hidden');}
+ else{
+  viewBtn.classList.add('hidden');startBtn.classList.remove('hidden');
+  startBtn.textContent=answered?`繼續測驗（第 ${index+1} / ${flat.length} 題）　→`:'開始測驗　→';
+  resetBtn.classList.toggle('hidden',!answered);
+ }
+ const n=readRoster().length;
+ $('matesBtn').textContent=n?`匯入旅伴（${n} 人）`:'匯入旅伴';
+ $('quizInfo').textContent=`共 ${DATA.length} 大類・${flat.length} 題・預估約 8～10 分鐘・依題目選擇單選或複選`;
+}
+
+let toastTimer=null;
+function notify(msg){const t=$('globalToast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3400);}
+
+const PROGRESS_KEY='travelMatchV15Progress';
+function saveProgress(){try{localStorage.setItem(PROGRESS_KEY,JSON.stringify({sig:DATA_SIG,index,answers,done:quizDone,name:userName,activeRecordId}));}catch(e){}}
+function clearProgress(){try{localStorage.removeItem(PROGRESS_KEY);}catch(e){}}
+function loadProgress(){
+ try{
+  const p=JSON.parse(localStorage.getItem(PROGRESS_KEY)||'null');
+  if(!p||p.sig!==DATA_SIG||!p.answers||typeof p.answers!=='object')return null;
+  const clean={};
+  Object.keys(p.answers).forEach(k=>{
+   const [fi,gi]=k.split('_').map(Number),g=flat[fi]&&flat[fi].q.groups[gi];
+   if(!g||!Array.isArray(p.answers[k]))return;
+   const keys=g.options.map(o=>o.key);
+   let v=[...new Set(p.answers[k].filter(x=>keys.includes(x)))];
+   if(g.mode==='single')v=v.slice(0,1);else if(g.limit)v=v.slice(0,g.limit);
+   if(v.length)clean[k]=v;
+  });
+  return {answers:clean,index:Math.min(Math.max(0,Number(p.index)||0),flat.length-1),done:!!p.done&&validateRaw(clean)==='',name:typeof p.name==='string'?p.name.slice(0,30):'',activeRecordId:typeof p.activeRecordId==='string'?p.activeRecordId:''};
+ }catch(e){return null;}
+}
+
+function getTraits(){
+ const positive={},negative={},selectedCount={};
+ flat.forEach((item,fi)=>item.q.groups.forEach((g,gi)=>{
+  const sel=selectedFor(fi,gi); if(!sel.length)return;
+  const id=`${item.si}-${item.qi}-${gi}`, map=OPTION_TAGS[id]||{}, groupWeight=GROUP_WEIGHT[id]??0.2;
+  const share=groupWeight/Math.sqrt(sel.length);
+  sel.forEach(k=>{
+   selectedCount[id]=(selectedCount[id]||0)+1;
+   const optionTags=map[k]||[];
+   const tagShare=optionTags.length?share/Math.sqrt(optionTags.length):0;
+   optionTags.forEach(raw=>{
+    const isNegative=raw[0]==='!',tag=isNegative?raw.slice(1):raw,target=isNegative?negative:positive;
+    target[tag]=(target[tag]||0)+tagShare;
+   });
+  });
+ }));
+ return {positive,negative,selectedCount};
+}
+
+const TAG_WEIGHT={dry:.55,warm:.75,cool:.75,snow:.9,animal:.7,rail:.65,lake:.65,craft:.75,spring:.9,summer:.85,autumn:.9,winter:.9,island:.9,peace:.8,seafood:.8,food:.9,shopping:.9,urban:.85,onsen:.9,adventure:.9,crowded:1.0,walk:.85,transit:.55,relax:.65,quiet:.65};
+const TAG_IDF=(()=>{const df={};DESTINATIONS.forEach(d=>d.tags.forEach(t=>{df[t]=(df[t]||0)+1;}));const idf={};Object.keys(df).forEach(t=>{idf[t]=Math.log(1+DESTINATIONS.length/df[t])*(TAG_WEIGHT[t]??1);});return idf;})();
+// 城市推薦採「題組權重 × 選項標籤分攤 × 城市標籤稀有度」：
+// 強匹配加權、明確負向偏好扣分；中性／無偏好選項不硬塞城市標籤。
+function rankDestinations(){
+ const traits=getTraits(),pos=traits.positive,neg=traits.negative;
+ return DESTINATIONS.map(d=>{
+  let dot=0,norm=0,matched=[],avoided=[];
+  d.tags.forEach(tag=>{
+   const w=TAG_IDF[tag]||0, dw=w*((d.strong||[]).includes(tag)?1.35:1);
+   norm+=dw*dw;
+   const v=pos[tag]||0, penalty=neg[tag]||0;
+   if(v&&w){dot+=v*w*dw;matched.push({tag,value:v*dw});}
+   if(penalty&&w){dot-=penalty*w*dw*(tag==='crowded'?1.12:(tag==='walk'?0.98:0.72));avoided.push({tag,value:penalty*dw});}
+  });
+  const raw=norm?dot/Math.sqrt(norm):0;
+  const score=Math.max(0,Math.round(raw*1000)/1000);
+  return {...d,score,matched:matched.sort((a,b)=>b.value-a.value).slice(0,4),avoided:avoided.sort((a,b)=>b.value-a.value).slice(0,3)};
+ }).sort((a,b)=>b.score-a.score).slice(0,5);
+}
+
+const TAG_NAMES={
+ urban:'都市商圈',crowded:'熱門人潮',shopping:'購物',history:'歷史文化',temple:'寺社巡禮',art:'藝術設計',
+ nature:'自然風景',mountain:'山林景觀',coast:'海岸風景',onsen:'溫泉放鬆',food:'美食探索',
+ seafood:'海鮮料理',cafe:'咖啡甜點',theme:'主題娛樂',animal:'動物生態',rail:'特色交通',
+ scenic:'景觀體驗',walk:'大量步行',quiet:'悠閒小鎮',relax:'慢活休息',market:'市場在地感',
+ night:'夜間活動',cool:'涼爽氣候',warm:'溫暖氣候',snow:'雪景冬季',dry:'乾爽環境',
+ transit:'交通便利',culture:'文化體驗',craft:'工藝選物',garden:'庭園美景',lake:'湖泊風光',
+ spring:'春季花景',summer:'夏季慶典花海',autumn:'秋季楓葉銀杏',winter:'冬季雪景點燈',
+ anime:'動漫遊戲 IP',sports:'現場觀賽',show:'演出 Live',adventure:'運動冒險',
+ peace:'歷史和平巡禮',island:'離島秘境'
+};
+function dietaryPlanningNotes(){
+ const fi=flat.findIndex(x=>x.si===2&&x.qi===2);
+ const g=DATA[2].questions[2].groups[1];
+ const selected=selectedFor(fi,1).filter(k=>!['K','L','M'].includes(k));
+ return selected.map(k=>{const o=g.options.find(x=>x.key===k);return o?`${o.label}：${o.description}`:''}).filter(Boolean);
+}
+function reasonsFor(d){
+ const good=d.matched.slice(0,3).map(x=>`符合你的「${TAG_NAMES[x.tag]||x.tag}」偏好`);
+ const caution=d.avoided.slice(0,2).map(x=>`需留意「${TAG_NAMES[x.tag]||x.tag}」方面的偏好限制`);
+ return {good,caution};
+}
+function answerKeys(si,qi,gi=0){const fi=flat.findIndex(x=>x.si===si&&x.qi===qi);return fi<0?[]:selectedFor(fi,gi);}
+function keyValue(keys,map,base=50){return keys.length?Math.round(keys.reduce((a,k)=>a+(map[k]??base),0)/keys.length):base;}
+function clampScore(n){return Math.max(0,Math.min(100,Math.round(n)));}
+function validCount(keys,noneKey){return keys.filter(k=>k!==noneKey).length;}
+
+function buildPersonality(){
+ // 景點與旅遊體驗
+ const explore=validCount(answerKeys(1,0),'K');
+ const activities=validCount(answerKeys(1,1),'K');
+ const distance=keyValue(answerKeys(1,2,0),{A:25,B:55,C:85,D:100},55);
+ const seasonCnt=validCount(answerKeys(1,3,0),'E');
+ const specialCnt=validCount(answerKeys(1,3,1),'I');
+ // 飲食與美食偏好
+ const foodTier=keyValue(answerKeys(2,0,0),{A:100,B:75,C:45,D:25},60);
+ const foodQueue=keyValue(answerKeys(2,0,1),{A:100,B:80,C:55,D:40},60);
+ const foodCnt=validCount(answerKeys(2,1),'K');
+ // 購物與消費偏好
+ const shopPlace=validCount(answerKeys(3,0),'G');
+ const shopItem=validCount(answerKeys(3,1),'G');
+ const shopPace=keyValue(answerKeys(3,2,0),{A:85,B:90,C:60},70);
+ // 行程節奏與體力分配
+ const schedule=keyValue(answerKeys(4,0,0),{A:100,B:75,C:35,D:15},50);
+ const walk=keyValue(answerKeys(4,0,1),{A:100,B:70,C:35,D:15},50);
+ const planning=keyValue(answerKeys(4,1),{A:100,B:65,C:35,D:25},50);
+ // 生活習慣與同遊默契
+ const budgetTier=keyValue(answerKeys(5,0,0),{A:20,B:50,C:80,D:100},55);
+ const budgetGap=keyValue(answerKeys(5,0,1),{A:80,B:40,C:75,D:20},55);
+ const splitMode=keyValue(answerKeys(5,1,0),{A:90,B:65,C:30},60);
+ const replySpeed=keyValue(answerKeys(5,2,0),{A:95,B:75,C:40,D:55},65);
+ const prepRoles=validCount(answerKeys(5,2,1),'G');
+ const prepTime=keyValue(answerKeys(5,3,0),{A:100,B:75,C:35},65);
+ const meetTime=keyValue(answerKeys(5,3,1),{A:100,B:85,C:55,D:25},55);
+ const timing=clampScore(prepTime*.20+meetTime*.60+replySpeed*.20);
+ const sleepNeed=keyValue(answerKeys(5,4,0),{A:100,B:80,C:90,D:25},60);
+ const tidy=keyValue(answerKeys(5,5,0),{A:95,B:70,C:35,D:80},65);
+ const itemBound=keyValue(answerKeys(5,6,0),{A:20,B:65,C:90,D:70},60);
+ const together=keyValue(answerKeys(5,7),{A:100,B:75,C:45,D:15},55);
+ // 此數值代表「偏好團體同行」程度，越高越偏 T
+ const soloNeed=keyValue(answerKeys(5,8,0),{A:0,B:100,C:45,D:55},55);
+ const conflict=keyValue(answerKeys(5,9),{A:70,B:85,C:90,E:75},70);
+ const adaptation=keyValue(answerKeys(5,10),{A:80,B:85,C:65,D:20},60);
+ const teamHelp=answerKeys(5,11,0).filter(k=>k!=='D').length;
+ const mustHave=validCount(answerKeys(5,12,0),'E');
+ const purposeVal=keyValue(answerKeys(5,12,1),{A:20,B:90,C:65,D:60},55);
+ const accomQual=keyValue(answerKeys(0,0,0),{A:65,B:25,C:95,D:70},55);
+ const roomRequirements=answerKeys(0,1,0).length;
+ const roomQual=clampScore((35+roomRequirements*9)*.55+sleepNeed*.25+tidy*.20);
+
+ // 四大二元維度（0～100；>=50 偏向左端 E/J/Q/T）
+ const dimE=clampScore(schedule*.30+walk*.25+distance*.15+purposeVal*.15+(explore*5+activities*4)*.15);
+ const dimP=clampScore(planning*.38+timing*.27+replySpeed*.15+Math.min(100,prepRoles*22)*.10+(100-Math.abs(70-shopPace))*.10);
+ const dimQ=clampScore(budgetTier*.30+foodTier*.25+accomQual*.20+roomQual*.15+Math.min(100,mustHave*22)*.10);
+ const dimT=clampScore(together*.30+soloNeed*.25+itemBound*.15+splitMode*.10+budgetGap*.10+Math.min(100,teamHelp*25)*.10);
+
+ const l1=dimE>=50?'E':'I';
+ const l2=dimP>=50?'J':'P';
+ const l3=dimQ>=50?'Q':'V';
+ const l4=dimT>=50?'T':'S';
+ const code=l1+l2+l3+l4;
+ const pType=PERSONALITY_16[code]||PERSONALITY_16['EJQT'];
+
+ const dimensions=[
+  {key:'EI',left:'E 向外探索',right:'I 慢活充電',leftVal:dimE,rightVal:100-dimE,isLeft:dimE>=50,leftDesc:'行程充實、愛移動與看新風景',rightDesc:'注重休息、放空與留白節奏'},
+  {key:'JP',left:'J 計畫秩序',right:'P 隨性彈性',leftVal:dimP,rightVal:100-dimP,isLeft:dimP>=50,leftDesc:'事前規劃、準時與按表操課',rightDesc:'看心情調整、享受當下變化'},
+  {key:'QV',left:'Q 講究品質',right:'V 務實隨和',leftVal:dimQ,rightVal:100-dimQ,isLeft:dimQ>=50,leftDesc:'重視住吃舒適度與特定標準',rightDesc:'高 CP 值、方便實際不挑剔'},
+  {key:'TS',left:'T 同行連結',right:'S 自主空間',leftVal:dimT,rightVal:100-dimT,isLeft:dimT>=50,leftDesc:'全程同行、共享與團體協作',rightDesc:'彈性分組、界線清楚重獨處'}
+ ];
+
+ const radar=[
+  {name:'探索好奇心',value:clampScore(20+explore*11+seasonCnt*6+specialCnt*5)},
+  {name:'體驗行動力',value:clampScore(15+activities*10+walk*.25+distance*.2+schedule*.15)},
+  {name:'美食購物熱度',value:clampScore(15+foodCnt*7+(shopPlace+shopItem)*6+foodTier*.12)},
+  {name:'行程掌控度',value:clampScore(planning*.40+schedule*.20+timing*.20+replySpeed*.10+prepRoles*4)},
+  {name:'團隊協作度',value:clampScore(together*.30+soloNeed*.15+adaptation*.15+conflict*.15+tidy*.10+teamHelp*6+prepRoles*3)}
+ ];
+
+ const traits=[
+  {name:'時間觀念',value:clampScore(timing*.75+replySpeed*.25),desc:'綜合出門準備、集合時間與行前回覆速度'},
+  {name:'旅遊節奏',value:clampScore(schedule*.55+walk*.45),desc:'綜合作息緊湊度與每日步行耐受度'},
+  {name:'行程規劃',value:clampScore(planning*.75+prepRoles*8),desc:'綜合行程細緻度與行前分工意願'},
+  {name:'彈性應變',value:clampScore(adaptation*.70+conflict*.30),desc:'綜合突發狀況應對與意見協調方式'},
+  {name:'團隊互助與界線',value:clampScore(together*.40+soloNeed*.30+itemBound*.15+teamHelp*8),desc:'綜合同行默契、獨處需求、物品界線與分工'},
+  {name:'吃喝購物熱度',value:clampScore(15+foodCnt*7+(shopPlace+shopItem)*6+foodQueue*.1),desc:'綜合料理探索、排隊耐受與購物偏好'},
+  {name:'享受與執著度',value:clampScore(budgetTier*.45+foodTier*.30+mustHave*7),desc:'綜合預算檔次與「絕對不想錯過」的執著程度'}
+ ];
+
+ return {code,type:{code,...pType},dimensions,radar,traits};
+}
+function radarSvg(items){
+ const cx=150,cy=142,r=98,n=items.length,angle=i=>-Math.PI/2+i*2*Math.PI/n;
+ const pt=(i,scale)=>[cx+Math.cos(angle(i))*r*scale,cy+Math.sin(angle(i))*r*scale];
+ let svg='<svg viewBox="0 0 300 292" role="img" aria-label="旅遊性向五角雷達圖">';
+ [0.25,.5,.75,1].forEach(sc=>{const pts=items.map((_,i)=>pt(i,sc).join(',')).join(' ');svg+=`<polygon points="${pts}" fill="none" stroke="#e2e8df" stroke-width="1"/>`;});
+ items.forEach((it,i)=>{const [x,y]=pt(i,1);svg+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e2e8df"/>`;});
+ const poly=items.map((it,i)=>pt(i,it.value/100).join(',')).join(' ');
+ svg+=`<polygon points="${poly}" fill="#a9c4ae" fill-opacity=".48" stroke="#789780" stroke-width="2.5"/>`;
+ items.forEach((it,i)=>{const [x,y]=pt(i,it.value/100);svg+=`<circle cx="${x}" cy="${y}" r="4" fill="#66836e"/>`;const [lx,ly]=pt(i,1.23);svg+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="10.5" fill="#68766d">${it.name}</text>`;});
+ return svg+'</svg>';
+}
+
+function renderDimBars(dimensions){
+ return `<div class="dim-list">${dimensions.map(d=>{
+  const pct=d.isLeft?d.leftVal:d.rightVal;
+  return `<div class="dim-card"><div class="dim-head"><span class="dim-side ${d.isLeft?'active':'muted'}">${d.left} ${d.leftVal}%</span><span class="dim-side ${!d.isLeft?'active':'muted'}">${d.rightVal}% ${d.right}</span></div><div class="dim-track"><div class="${d.isLeft?'dim-fill-left':'dim-fill-right'}" style="width:${pct}%"></div><div class="dim-mid"></div></div><div class="dim-desc"><span>${d.leftDesc}</span><span>${d.rightDesc}</span></div></div>`;
+ }).join('')}</div>`;
+}
+
+function showResults(recordId){
+ showPage('results');
+ let history=readHistory(),record=recordId?history.find(p=>p.id===recordId):history.find(p=>p.id===activeRecordId);
+ if(record){
+  answers={};Object.keys(record.rawAnswers).forEach(k=>answers[k]=record.rawAnswers[k].slice());
+  userName=record.name||userName;activeRecordId=record.id;
+ }else{
+  if(validateRaw(currentRawAnswers())!==''){notify('作答尚未完成，請先完成所有題目。');showPage('quiz');return;}
+  record=makePayload(userName||'我',currentRawAnswers());
+  record.isSelf=true;record.isLocalRecord=true;
+  activeRecordId=record.id;
+  history.unshift(record);saveHistory(history);
+ }
+ quizDone=true;saveProgress();
+ let roster=readRoster();
+ roster=roster.map(p=>p.isSelf?{...p,isSelf:false}:p);
+ const rosterIndex=roster.findIndex(p=>p.id===record.id);
+ const rosterRecord={...record,isSelf:true,isLocalRecord:true};
+ if(rosterIndex>=0)roster[rosterIndex]=rosterRecord;
+ else roster.unshift(rosterRecord);
+ saveRoster(roster.slice(0,10));
+ const ranked=rankDestinations();
+ const profile=buildPersonality();
+
+ let out=`<div class="profile-type"><div class="eyebrow">YOUR 16-TYPE TRAVEL PERSONALITY</div><div class="type-code-pill">${escapeHtml(profile.code)}</div><h3>你是「${escapeHtml(profile.type.name)}」！</h3><p style="font-weight:750;color:#68816f;margin-bottom:6px">✿ ${escapeHtml(profile.type.tagline)}</p><p>${escapeHtml(profile.type.desc)}</p><div class="type-badges">${profile.type.strengths.map(s=>`<span class="type-badge">✓ ${escapeHtml(s)}</span>`).join('')}</div></div>`;
+
+ out+=`<div class="profile-section"><h3>✿ 你的四大旅型維度</h3><p class="small">依據 30 題作答計算出你在四組對立維度中的傾向比例：</p>${renderDimBars(profile.dimensions)}<details class="all-types-toggle"><summary>展開查看全部 16 種旅人型別圖鑑 ▾</summary><div class="type-grid-all">${Object.entries(PERSONALITY_16).map(([c,t])=>`<div class="type-mini ${c===profile.code?'is-top':''}"><div class="type-mini-head"><span>${c===profile.code?'👑 ':''}${escapeHtml(t.name)}</span><span class="type-mini-code">${c}</span></div><p>${escapeHtml(t.tagline)}</p></div>`).join('')}</div></details></div>`;
+
+ out+=`<div class="profile-section"><h3>✿ 你的旅遊性向五角圖</h3><p class="small">五個面向呈現你的偏好輪廓，數值越高代表在本測驗選項中表現出的偏好越明顯。</p><div class="profile-grid"><div class="radar-wrap">${radarSvg(profile.radar)}</div><div class="trait-list">${profile.radar.map(t=>`<div class="trait-item"><div class="trait-head"><span>${t.name}</span><span>${t.value}%</span></div><div class="trait-bar"><i style="width:${t.value}%"></i></div></div>`).join('')}</div></div><h3>✿ 你的個性指標</h3><div class="trait-list">${profile.traits.map(t=>`<div class="trait-item"><div class="trait-head"><span>${t.name}</span><span>${t.value}%</span></div><div class="trait-bar"><i style="width:${t.value}%"></i></div><div class="small">${t.desc}</div></div>`).join('')}</div><p class="trait-note">16 型旅人與指標是依照你選擇的答案所設計的遊戲化偏好分析，為本網站自訂的旅遊偏好分類，並非正式 MBTI、心理測驗、能力測驗或客觀人格診斷；可用來快速理解自己的旅行風格與旅伴互補點。</p></div><div class="match-intro"><span class="match-kicker">YOUR JAPAN MATCH</span><h3>最適合你的日本目的地 TOP 5</h3><p>依照全題庫 30 題答案進行加權配對：景點、活動、季節、飲食、購物與旅行核心目的權重較高；住宿、預算與同行默契以較低權重納入；步行耐受度與景點人潮接受度會作為明確的加減分條件。</p></div>`;
+
+ ranked.forEach((d,i)=>{
+  const why=reasonsFor(d);
+  out+=`<article class="destination-card"><div class="rank-number">${i+1}</div><div class="destination-main"><div class="destination-area">${escapeHtml(d.area)}</div><h4>${escapeHtml(d.name)}</h4><p>${escapeHtml(d.desc)}</p><div class="why-match"><b>為什麼推薦？</b>${why.good.length?`<div class="reason-list">${why.good.map(r=>`<span>✿ ${escapeHtml(r)}</span>`).join('')}</div>`:'<p class="small">目前沒有明顯的直接偏好標籤，仍列為可探索的候選目的地。</p>'}${why.caution.length?`<div class="caution-list"><b>小提醒</b>${why.caution.map(r=>`<span>△ ${escapeHtml(r)}</span>`).join('')}</div>`:''}</div></div><div class="match-score"><strong>${Math.round((d.score/(ranked[0].score||1))*100)}%</strong><small>相對分數</small></div></article>`;
+ });
+ out+=`<p class="disclaimer">配對說明：這是依照本測驗有設定城市標籤的選項進行加權排序，不代表客觀旅遊評分。畫面百分比是「相對於本次最高分」的比例，不是目的地絕對適合度。實際適合度仍會受到旅遊日期、天數、預算、交通與同行者需求影響。</p>`;
+ const dietNotes=dietaryPlanningNotes();
+ if(dietNotes.length){out+=`<div class="result-section"><h3>✿ 你的飲食安排提醒</h3><p class="small">以下是你勾選的飲食限制，訂餐與排路線時請逐項確認。</p>${dietNotes.map(x=>`<div class="answer-line">${escapeHtml(x)}</div>`).join('')}</div>`;}
+ out+=`<div class="result-section"><h3>✿ 你的作答摘要</h3>`;
+ DATA.forEach((s,si)=>{
+  out+=`<div class="summary-category"><h4>${escapeHtml(s.title)}</h4>`;
+  s.questions.forEach((q,qi)=>{
+   const fi=flat.findIndex(x=>x.si===si&&x.qi===qi);
+   out+=`<div class="answer-line"><b>${fi+1}. ${escapeHtml(q.prompt)}</b>`;
+   q.groups.forEach((g,gi)=>{
+    const vals=selectedFor(fi,gi);
+    const names=vals.map(v=>{const o=g.options.find(x=>x.key===v);return o?`${o.key}. ${o.label}`:v;}).join('、');
+    out+=`${g.title?`<span>${escapeHtml(g.title)}：</span>`:''}${escapeHtml(names)}<br>`;
+   });
+   out+='</div>';
+  });
+  out+='</div>';
+ });
+ out+='</div>';
+ $('resultBody').innerHTML=out;
+ renderHistory();
+ quizDone=true;saveProgress();
+ $('progressPct').textContent='100%';$('progressBar').style.width='100%';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildExport(){
+ return DATA.map((s,si)=>({category:s.title,answers:s.questions.map((q,qi)=>{
+  const fi=flat.findIndex(x=>x.si===si&&x.qi===qi);
+  return {question:q.prompt,answers:q.groups.map((g,gi)=>({group:g.title||null,selected:selectedFor(fi,gi).map(k=>{const o=g.options.find(x=>x.key===k);return o?{key:k,label:o.label,description:o.description}:k;})}))};
+ })}));
+}
+
+const V5_STORE='travelMatchV15Roster';
+const HISTORY_STORE='travelMatchV16History';
+let comparisonPeople=[];
+function readHistory(){
+ try{return JSON.parse(localStorage.getItem(HISTORY_STORE)||'[]').filter(p=>p&&p.rawAnswers&&validateRaw(p.rawAnswers)==='').sort((a,b)=>String(b.completedAt||'').localeCompare(String(a.completedAt||'')));}
+ catch(e){return []}
+}
+function saveHistory(list){
+ try{localStorage.setItem(HISTORY_STORE,JSON.stringify(list));}
+ catch(e){notify('無法儲存歷次紀錄，請確認瀏覽器仍有可用的網站儲存空間。');}
+}
+function renderHistory(){
+ const history=readHistory();
+ const html=history.length?history.map((p,i)=>{
+  const date=p.completedAt?new Date(p.completedAt).toLocaleString('zh-TW',{hour12:false}):'完成時間未記錄';
+  return `<div class="history-item"><div class="history-item-main"><strong>${escapeHtml(p.name||'未命名旅人')} ${i===0?'<span class="type-mini-code">最新</span>':''}</strong><small>${escapeHtml(date)}${p.personality&&p.personality.code?'｜'+escapeHtml(p.personality.code):''}</small></div><div class="history-item-actions"><button class="secondary" onclick="viewSavedResult('${escapeHtml(p.id)}')">查看這份結果</button><button class="secondary history-delete" onclick="deleteHistoryRecord('${escapeHtml(p.id)}')">刪除</button></div></div>`;
+ }).join(''):'<p class="small">目前還沒有完成測驗的紀錄。</p>';
+ ['historyBody','homeHistoryBody'].forEach(id=>{const el=$(id);if(el)el.innerHTML=html;});
+}
+function deleteHistoryRecord(id){
+ const record=readHistory().find(x=>x.id===id);if(!record)return notify('找不到這筆測驗紀錄。');
+ if(!confirm(`確定刪除「${record.name||'未命名旅人'}」這筆本機測驗紀錄嗎？此操作無法復原。`))return;
+ saveHistory(readHistory().filter(x=>x.id!==id));
+ saveRoster(readRoster().filter(x=>x.id!==id));
+ if(activeRecordId===id){answers={};index=0;quizDone=false;userName='';activeRecordId='';clearProgress();if(currentPage==='results')showPage('home');}
+ renderHistory();showRoster();refreshHome();notify('本機測驗紀錄已刪除。');
+}
+function viewSavedResult(id){
+ const p=readHistory().find(x=>x.id===id);if(!p)return notify('找不到這筆測驗紀錄。');
+ answers={};Object.keys(p.rawAnswers).forEach(k=>answers[k]=p.rawAnswers[k].slice());
+ userName=p.name||'';quizDone=true;activeRecordId=p.id;index=flat.length-1;saveProgress();showResults(p.id);
+}
+function readRoster(){
+ try{return JSON.parse(localStorage.getItem(V5_STORE)||'[]').filter(p=>p&&p.rawAnswers&&validateRaw(p.rawAnswers)==='');}
+ catch(e){return []}
+}
+function saveRoster(list){try{localStorage.setItem(V5_STORE,JSON.stringify(list));}catch(e){notify('無法儲存旅伴名單（瀏覽器可能封鎖了儲存功能）。');}}
+function currentRawAnswers(){const out={};Object.keys(answers).forEach(k=>out[k]=answers[k].slice());return out}
+function makePayload(name,raw){
+ const old=answers; answers={}; Object.keys(raw).forEach(k=>answers[k]=Array.isArray(raw[k])?raw[k].slice():[]);
+ const payload={format:'travel-match-result',version:9,algorithmVersion:'travel-match-v15',id:'tm-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),name:name||'旅伴',completedAt:new Date().toISOString(),rawAnswers:currentRawAnswers(),answers:buildExport(),personality:buildPersonality(),destinationTop5:rankDestinations().map(d=>({name:d.name,area:d.area,score:d.score,reason:d.desc}))};
+ answers=old;return payload;
+}
+function validateRaw(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return '找不到有效的作答資料。';
+ for(let fi=0;fi<flat.length;fi++){
+  const q=flat[fi].q;
+  for(let gi=0;gi<q.groups.length;gi++){
+   const vals=raw[fi+'_'+gi];
+   if(!Array.isArray(vals)||!vals.length)return '資料不完整：仍有題目未作答。';
+   const g=q.groups[gi],keys=g.options.map(o=>o.key);
+   if(vals.some(v=>!keys.includes(v)))return '資料格式不正確：發現不屬於本測驗的選項。';
+   if(g.mode==='single'&&vals.length!==1)return '資料格式不正確：單選題答案數量錯誤。';
+   if(g.limit&&vals.length>g.limit)return '資料格式不正確：複選題超過可選上限。';
+    const exclusive=EXCLUSIVE[`${flat[fi].si}-${flat[fi].qi}-${gi}`]||{};for(const v of vals){const conflicts=exclusive[v];if(conflicts==='*'&&vals.length>1)return '資料格式不正確：此選項不能與其他選項同時選擇。';if(Array.isArray(conflicts)&&vals.some(x=>conflicts.includes(x)))return '資料格式不正確：互斥選項不能同時選擇。';}
+  }
+ }
+ return '';
+}
+function resultPayload(){return makePayload(userName||'我',currentRawAnswers())}
+function answerSlots(){const slots=[];flat.forEach((it,fi)=>it.q.groups.forEach((g,gi)=>slots.push({fi,gi,g})));return slots;}
+function encodeAnswerCode(raw){return DATA_SIG+'|'+answerSlots().map((s,i)=>`${i+1}.${(raw[s.fi+'_'+s.gi]||[]).join('')}`).join(',');}
+function parseAnswerCodeLine(line,defaultName){
+ let name=defaultName||'朋友', body=String(line||'').trim();
+ const nameMatch=body.match(/^([^:：]{1,300})\s*[:：]\s*(.*)$/);
+ if(nameMatch){try{name=decodeURIComponent(nameMatch[1].trim())||name;}catch(e){name=nameMatch[1].trim()||name;}body=nameMatch[2].trim();}
+ const vm=body.match(/^([0-9a-z]{6})\s*\|\s*([\s\S]*)$/i);
+ if(vm){if(vm[1].toLowerCase()!==DATA_SIG)return {error:'這份答案代碼來自不同版本的測驗（題目或選項已更新），請對方使用目前最新的版本重新作答，並重新複製代碼。'};body=vm[2];}
+ const tokens=body.split(/[,，;；\s]+/).filter(Boolean), slots=answerSlots(), raw={}, seen=new Set();
+ for(const token of tokens){
+  const m=token.match(/^(\d+)\s*[.、:：]\s*([A-Z]+)$/i);
+  if(!m)return {error:`「${token}」格式不正確，請使用 1.A,2.BD 這種格式。`};
+  const n=Number(m[1]), code=m[2].toUpperCase();
+  if(n<1||n>slots.length)return {error:`答案編號 ${n} 超出範圍（1～${slots.length}）。`};
+  if(seen.has(n))return {error:`答案編號 ${n} 重複了。`};
+  seen.add(n);
+  const s=slots[n-1], vals=[...code], valid=s.g.options.map(o=>o.key);
+  if(new Set(vals).size!==vals.length||vals.some(k=>!valid.includes(k)))return {error:`第 ${n} 組答案有不存在的選項：${code}。`};
+  if(s.g.mode==='single'&&vals.length!==1)return {error:`第 ${n} 組是單選題，請只填一個英文字母。`};
+  if(s.g.limit&&vals.length>s.g.limit)return {error:`第 ${n} 組最多只能選 ${s.g.limit} 個選項。`};
+  raw[s.fi+'_'+s.gi]=vals;
+ }
+ if(seen.size!==slots.length){
+  const missing=[];for(let i=1;i<=slots.length;i++)if(!seen.has(i))missing.push(i);
+  return {error:`答案不完整，還缺少編號：${missing.slice(0,12).join(', ')}${missing.length>12?'…':''}。請提供完整 1～${slots.length} 組答案。`};
+ }
+ const validation=validateRaw(raw);if(validation)return {error:validation};
+ return {name,raw,code:encodeAnswerCode(raw)};
+}
+function copyMyResult(){
+ const payload=resultPayload(),txt=`${encodeURIComponent(userName||'我')}: ${encodeAnswerCode(payload.rawAnswers)}`;
+ const done=()=>{
+  const roster=readRoster(),idx=roster.findIndex(x=>x.id===activeRecordId);
+  const self={...payload,id:activeRecordId||payload.id,name:userName||payload.name||'我',isSelf:true,isLocalRecord:true};
+  if(idx>=0)roster[idx]=self;else roster.unshift(self);
+  saveRoster(roster.slice(0,10));
+  notify('答案代碼已複製！傳給朋友，或到「旅伴比較小組」貼上就能比較。');
+ };
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+ else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+ const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy');done()}catch(e){notify('無法自動複製，請手動選取答案代碼複製。')}
+ ta.remove();
+}
+function copyTextValue(txt,successMessage){
+ const done=()=>{if(successMessage)notify(successMessage);};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+ else fallbackCopy(txt,done);
+}
+function copyPersonCode(index){
+ const p=comparisonPeople[index];if(!p)return;
+ copyTextValue(`${encodeURIComponent(p.name||'旅伴')}: ${encodeAnswerCode(p.rawAnswers)}`,`「${p.name||'旅伴'}」的答案代碼已複製！`);
+}
+function copyCleanQuestionBank(){
+ const lines=[];
+ lines.push('日本旅行個性研究所｜乾淨的完整題庫');
+ lines.push('測驗版本：V15（30 題）');
+ lines.push('以下僅包含題目、選項與作答方式，不包含任何人的作答紀錄。');
+ lines.push('');
+ let questionNo=0;
+ DATA.forEach(section=>{
+  lines.push('＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝');
+  lines.push(`分類：${section.title}`);
+  section.questions.forEach(q=>{
+   questionNo++;
+   lines.push('');
+   lines.push(`題目 ${questionNo}：${q.prompt}`);
+   q.groups.forEach((g,gi)=>{
+    lines.push(g.title?`子題／選項組：${g.title}`:`選項組 ${gi+1}`);
+    lines.push(`作答方式：${g.mode==='single'?'單選':'複選'}${g.limit?`（最多 ${g.limit} 項）`:''}`);
+    g.options.forEach(o=>lines.push(`  ${o.key}. ${o.label}${o.description?'｜'+o.description:''}`));
+   });
+  });
+ });
+ copyTextValue(lines.join('\n'),'已複製乾淨的完整題庫（不含任何作答紀錄）！');
+}
+
+function importFriend(){
+ const enteredName=$('importName').value.trim(), codeText=$('importText').value.trim();
+ if(!codeText){$('homeStatus').textContent='請貼上對方複製的完整答案代碼。';$('importText').focus();return;}
+ const parsed=parseAnswerCodeLine(codeText,enteredName||'朋友');
+ if(parsed.error){$('homeStatus').textContent=parsed.error;return;}
+ const name=enteredName||parsed.name||'朋友';
+ let roster=readRoster();
+ const existingIndex=roster.findIndex(p=>p.name===name&&!p.isSelf);
+ const payload=makePayload(name,parsed.raw);
+ payload.id=existingIndex>=0?roster[existingIndex].id:'tm-code-'+Math.random().toString(36).slice(2,10);
+ payload.isSelf=false;
+ if(existingIndex>=0){roster[existingIndex]=payload;}
+ else{
+  if(roster.length>=10){$('homeStatus').textContent='旅伴名單最多 10 人（包含自己），請先移除一位成員再匯入。';return;}
+  roster.push(payload);
+ }
+ saveRoster(roster);
+ $('homeStatus').textContent=`已成功匯入「${name}」！目前名單 ${roster.length}/10 人。`;
+ $('importText').value='';$('importName').value='';
+ showRoster();
+ if(roster.length>=2)openComparison();
+}
+function showRoster(){
+ const roster=readRoster(),el=$('rosterPreview');if(!el)return;
+ if(!roster.length){el.innerHTML='<h4 style="margin:16px 0 8px">目前旅伴名單（0/10）</h4><p class="small">目前還沒有旅伴資料。完成自己的測驗並複製結果，或貼上朋友的結果匯入。</p>';}
+ else{
+  el.innerHTML='<h4 style="margin:16px 0 8px">目前旅伴名單（'+roster.length+'/10）</h4>'+roster.map(p=>`<div class="answer-line" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b style="display:inline">${escapeHtml(p.name||'旅伴')}</b> ${p.isLocalRecord?(p.isSelf?'（本機作答／目前查看）':'（本機歷次作答）'):'（朋友）'} ${p.personality?`<span class="type-mini-code" style="margin-left:6px">${escapeHtml(p.personality.code||'')}</span>`:''}</span>${p.isLocalRecord?'<span class="small">本機紀錄</span>':`<button class="secondary" style="padding:7px 12px" onclick="removeMate('${escapeHtml(p.id)}')">移除</button>`}</div>`).join('');
+ }
+ const report=$('comparisonBody');
+ if(report){if(roster.length>=1)renderComparison(roster);else{comparisonPeople=[];report.innerHTML='<p class="small">目前還沒有完成測驗的成員。先完成自己的測驗，就能在這裡查看個人結果。</p>';}}
+}
+function removeMate(id){saveRoster(readRoster().filter(p=>p.id!==id));showRoster();$('homeStatus').textContent='已從名單移除。'}
+function ensureSelf(){
+ const roster=readRoster();
+ if(activeRecordId&&roster.some(p=>p.id===activeRecordId))return roster;
+ if(validateRaw(currentRawAnswers())!=='')return roster;
+ const p=makePayload(userName||'我',currentRawAnswers());p.isSelf=true;p.isLocalRecord=true;
+ const next=roster.map(x=>x.isSelf?{...x,isSelf:false}:x);next.unshift(p);saveRoster(next.slice(0,10));return next.slice(0,10);
+}
+function openComparison(){
+ const roster=ensureSelf();showRoster();
+ if(roster.length===0){showPage('mates');$('homeStatus').textContent='目前還沒有完成測驗的成員，先完成自己的測驗即可查看個人結果。';return;}
+ showPage('comparison');
+}
+function personProfile(p){const old=answers;answers={};Object.keys(p.rawAnswers).forEach(k=>answers[k]=p.rawAnswers[k].slice());const profile=buildPersonality(),rank=rankDestinations();answers=old;return {profile,rank};}
+function similarity(a,b){let hit=0,total=0;flat.forEach((it,fi)=>it.q.groups.forEach((g,gi)=>{const aa=a.rawAnswers[fi+'_'+gi]||[],bb=b.rawAnswers[fi+'_'+gi]||[];let score;if(g.mode==='single')score=aa[0]===bb[0]?1:0;else{const union=new Set([...aa,...bb]).size;score=union?aa.filter(x=>bb.includes(x)).length/union:1;}hit+=score;total++;}));return total?Math.round(hit/total*100):0;}
+
+function renderComparison(roster){
+ const people=roster.map(p=>({...p,...personProfile(p)})),el=$('comparisonBody');comparisonPeople=people;
+ if(people.length===1){
+  const p=people[0],pr=p.profile;
+  let single=`<div class="profile-type"><div class="eyebrow">YOUR TRAVEL PROFILE</div><div class="type-code-pill">${escapeHtml(pr.code)}</div><h3>${escapeHtml(p.name||'我的旅行人格')}</h3><p style="font-weight:750;color:#68816f;margin:6px 0">${escapeHtml(pr.type.name)}｜${escapeHtml(pr.type.tagline)}</p><p>${escapeHtml(pr.type.desc)}</p><div class="type-badges">${pr.type.strengths.map(x=>`<span class="type-badge">✓ ${escapeHtml(x)}</span>`).join('')}</div></div>`;
+  single+=`<div class="result-section"><h3>✿ 你的四大旅型維度</h3>${renderDimBars(pr.dimensions)}</div>`;
+  single+=`<div class="result-section"><h3>✿ 你的旅遊性向五角圖</h3><div class="profile-grid"><div class="radar-wrap">${radarSvg(pr.radar)}</div><div class="trait-list">${pr.radar.map(t=>`<div class="trait-item"><div class="trait-head"><span>${escapeHtml(t.name)}</span><span>${t.value}%</span></div><div class="trait-bar"><i style="width:${t.value}%"></i></div></div>`).join('')}</div></div></div>`;
+  single+=`<div class="result-section"><h3>✿ 你的日本目的地 TOP 5</h3><p class="small">目前只有一位成員，先呈現自己的個人推薦；匯入其他旅伴後，就能解鎖兩人配對與多人綜合比較。</p>`;
+  p.rank.slice(0,5).forEach((d,i)=>{single+=`<article class="destination-card"><div class="rank-number">${i+1}</div><div class="destination-main"><div class="destination-area">${escapeHtml(d.area)}</div><h4>${escapeHtml(d.name)}</h4><p>${escapeHtml(d.desc)}</p></div><div class="match-score"><strong>TOP ${i+1}</strong><small>個人推薦</small></div></article>`;});
+  single+='</div><div class="result-section"><p class="small">這份報告目前顯示你的個人旅行風格。新增旅伴後，這個頁面會自動擴充為完整的旅伴比較報告。</p><div class="result-actions" style="justify-content:flex-start"><button class="primary" onclick="openMates()">匯入旅伴</button></div></div>';
+  el.innerHTML=single;return;
+ }
+ let html='<div class="result-section"><h3>✿ 團體 16 型旅遊性格總覽</h3><p class="small">答案相似度只代表本測驗作答的接近程度，不等於友情或人格相容性的科學判斷。</p><div class="type-grid-all">';
+ people.forEach((p,i)=>{const sim=i?similarity(people[0],p):100;html+=`<div class="type-mini ${i===0?'is-top':''}"><div class="type-mini-head"><span>${escapeHtml(p.name||'旅伴')}</span><span class="type-mini-code">${escapeHtml(p.profile.code)}</span></div><p><b>${escapeHtml(p.profile.type.name)}</b>｜${i?'相似 '+sim+'%':'基準成員'}<br>${escapeHtml(p.profile.type.tagline)}</p><div style="margin-top:9px"><button class="secondary member-copy" onclick="copyPersonCode(${i})">複製${p.isSelf?'我的':'此人'}答案代碼</button></div></div>`;});html+='</div></div>';
+ html+='<div class="result-section"><h3>✿ 兩人配對比較</h3><p class="small">可任選名單中的兩位旅伴，查看 16 型配對、作答相似度與共同／不同偏好。</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><select id="pairA" style="padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit">'+people.map((p,i)=>`<option value="${i}">${escapeHtml(p.name||'旅伴')}（${p.profile.code}）</option>`).join('')+'</select><span>和</span><select id="pairB" style="padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit">'+people.map((p,i)=>`<option value="${i}" ${i===1?'selected':''}>${escapeHtml(p.name||'旅伴')}（${p.profile.code}）</option>`).join('')+'</select><button class="secondary" onclick="renderPairComparison()">比較這兩人</button></div><div id="pairResult" style="margin-top:14px"></div></div>';
+ html+='<div class="result-section"><h3>✿ 多人綜合比較</h3><p class="small">勾選要納入分析的成員（至少 2 人），查看整團共同偏好、意見分歧、團體相似度與 16 型分布。</p><div id="groupCompareChecks" class="group-compare-controls">'+people.map((p,i)=>`<label class="group-person-check"><input type="checkbox" class="group-person-select" value="${i}" checked onchange="renderGroupComparison()"><span>${escapeHtml(p.name||'旅伴')}</span></label>`).join('')+'</div><div id="groupCompareResult"></div></div>';
+ html+='<div class="result-section"><h3>✿ 五大性向指標比較</h3><div class="type-grid-all">';
+ people.forEach(p=>{html+=`<div class="type-mini"><div class="type-mini-head"><span>${escapeHtml(p.name||'旅伴')}</span><span class="type-mini-code">${escapeHtml(p.profile.code)}</span></div><div class="radar-wrap">${radarSvg(p.profile.radar)}</div><div class="trait-list">${p.profile.radar.map(t=>`<div><div class="trait-head"><span>${escapeHtml(t.name)}</span><span>${t.value}%</span></div><div class="trait-bar"><i style="width:${t.value}%"></i></div></div>`).join('')}</div></div>`;});html+='</div></div>';
+ html+='<div class="result-section"><h3>✿ '+flat.length+' 題逐題作答比較</h3>';
+ DATA.forEach((sec,si)=>{html+=`<div class="summary-category"><h4>${escapeHtml(sec.title)}</h4>`;sec.questions.forEach((q,qi)=>{const fi=flat.findIndex(x=>x.si===si&&x.qi===qi);html+=`<div class="answer-line"><b>${fi+1}. ${escapeHtml(q.prompt)}</b>`;q.groups.forEach((g,gi)=>{html+=g.title?`<span>${escapeHtml(g.title)}：</span>`:'';const counts={};g.options.forEach(o=>{const names=people.filter(p=>(p.rawAnswers[fi+'_'+gi]||[]).includes(o.key)).map(p=>p.name||'旅伴');if(names.length)counts[o.key]={label:o.label,names};});Object.keys(counts).forEach(k=>{const c=counts[k];html+=`<div style="margin:5px 0"><b style="display:inline">${k}. ${escapeHtml(c.label)}</b><span> — ${escapeHtml(c.names.join('、'))}</span></div>`;});});html+='</div>';});html+='</div>';});html+='</div>';
+ const dest={};people.forEach(p=>p.rank.forEach((d,i)=>{if(!dest[d.name])dest[d.name]={area:d.area,count:0,rank:0,people:[]};dest[d.name].count++;dest[d.name].rank+=i+1;dest[d.name].people.push(p.name||'旅伴');}));
+ const ds=Object.entries(dest).sort((a,b)=>b[1].count-a[1].count||a[1].rank-b[1].rank);
+ html+='<div class="result-section"><h3>✿ 團體日本目的地 TOP 5 統計</h3><p class="small">依照各成員個人推薦 TOP 5 的入榜次數排序。</p>';
+ ds.slice(0,5).forEach(([name,d],i)=>{html+=`<article class="destination-card"><div class="rank-number">${i+1}</div><div class="destination-main"><div class="destination-area">${escapeHtml(d.area)}</div><h4>${escapeHtml(name)}</h4><p>${escapeHtml(d.people.join('、'))}</p></div><div class="match-score"><strong>${d.count}/${people.length}</strong><small>入榜人數</small></div></article>`;});html+='</div>';
+ el.innerHTML=html;
+ renderGroupComparison();
+}
+
+function renderGroupComparison(){
+ const checks=[...document.querySelectorAll('.group-person-select:checked')];
+ const selected=checks.map(x=>comparisonPeople[Number(x.value)]).filter(Boolean);
+ const el=$('groupCompareResult');if(!el)return;
+ if(selected.length<2){el.innerHTML='<p class="small">請至少勾選兩位成員，才能進行多人綜合比較。</p>';return;}
+ let pairTotal=0,pairCount=0;
+ for(let i=0;i<selected.length;i++)for(let j=i+1;j<selected.length;j++){pairTotal+=similarity(selected[i],selected[j]);pairCount++;}
+ const avg=pairCount?Math.round(pairTotal/pairCount):0;
+ const typeCounts={};selected.forEach(p=>{const n=`${p.profile.code} ${p.profile.type.name}`;typeCounts[n]=(typeCounts[n]||0)+1;});
+ const typeHtml=Object.entries(typeCounts).sort((a,b)=>b[1]-a[1]).map(([name,count])=>`<div class="group-stat"><span>${escapeHtml(name)}</span><strong>${count} 位・${Math.round(count/selected.length*100)}%</strong></div>`).join('');
+ const common=[],majority=[],diverse=[];
+ flat.forEach((it,fi)=>it.q.groups.forEach((g,gi)=>{
+  g.options.forEach(o=>{
+   const members=selected.filter(p=>(p.rawAnswers[fi+'_'+gi]||[]).includes(o.key));
+   const count=members.length;if(!count)return;
+   const item={label:o.label,prompt:it.q.prompt,group:g.title,count,percent:Math.round(count/selected.length*100),names:members.map(p=>p.name||'旅伴')};
+   const ratio=count/selected.length;
+   if(count===selected.length)common.push(item);
+   else if(selected.length===2){
+    // 兩人比較時，1/2（50%）代表其中一位的個別偏好：同時納入偏好觀察與分歧提醒，避免兩人比較時兩區都空白。
+    if(ratio>=.5)majority.push(item);
+    if(ratio<=.5)diverse.push(item);
+   }else if(ratio>=.6)majority.push(item);else if(ratio<=.4)diverse.push(item);
+  });
+ }));
+ const renderItems=(items,empty,isCommon=false)=>items.length?`<div class="${isCommon?'group-common-list':''}">`+items.slice(0,24).map(x=>isCommon?`<div class="group-common-item"><span class="group-common-check">✓</span><div class="group-common-copy"><strong>${escapeHtml(x.label)}</strong><div class="small">${escapeHtml(x.prompt)}${x.group?'｜'+escapeHtml(x.group):''}</div><div class="small">全員共同選擇：${escapeHtml(x.names.join('、'))}</div></div><span class="group-common-count">${x.count}/${selected.length} 人</span></div>`:`<div class="group-stat group-detail-item"><div class="group-detail-copy"><strong>${escapeHtml(x.label)}</strong><div class="small">${escapeHtml(x.prompt)}${x.group?'｜'+escapeHtml(x.group):''}</div><div class="group-bar"><i style="width:${x.percent}%"></i></div><div class="small">選擇成員：${escapeHtml(x.names.join('、'))}</div></div><strong class="group-detail-count">${x.count} 位<br>${x.percent}%</strong></div>`).join('')+'</div>':`<p class="small">${empty}</p>`;
+ const row=(id,title,summary,body,open=false)=>`<details class="group-accordion" ${open?'open':''}><summary><span class="group-accordion-title">${title}</span><span class="group-accordion-meta">${summary}</span><span class="group-accordion-chevron">⌄</span></summary><div class="group-accordion-body">${body}</div></details>`;
+ el.innerHTML=`<div class="profile-type"><div class="eyebrow">GROUP OVERVIEW</div><h3>${selected.length} 人團體綜合分析</h3><p>成員間平均作答相似度：<strong>${avg}%</strong></p><p class="small">相似度是答案接近程度，不代表友情或個性好壞。</p></div><div class="group-accordion-list">${row('types','16 型旅人分布',`${Object.keys(typeCounts).length} 種人格`,typeHtml,true)}${row('common','共同偏好',`${common.length} 項全員一致`,renderItems(common,'目前沒有全員一致選擇的項目。',true))}${row('majority','多數人偏好',selected.length===2?`${majority.length} 項・至少 1/2 人選擇`:`${majority.length} 項・至少 60% 選擇`,renderItems(majority,selected.length===2?'目前沒有成員選擇的個別偏好。':'目前沒有達到 60% 的共同偏好。'))}${row('diverse','較分歧的選項',selected.length===2?`${diverse.length} 項・其中 1 人選擇`:`${diverse.length} 項・不超過 40% 選擇`,renderItems(diverse,selected.length===2?'目前沒有兩人之間的個別偏好差異。':'目前沒有明顯分散的選項。'))}</div>`;
+}
+function renderPairComparison(){
+ const el=$('pairResult');
+ if(el && el.innerHTML.trim()){el.innerHTML='';return;}
+ const ai=Number($('pairA').value),bi=Number($('pairB').value),a=comparisonPeople[ai],b=comparisonPeople[bi];
+ if(!a||!b||ai===bi){el.innerHTML='<p class="small">請選擇兩位不同的旅伴。</p>';return;}
+ const shared=[],diff=[];
+ flat.forEach((it,fi)=>it.q.groups.forEach((g,gi)=>{const aa=a.rawAnswers[fi+'_'+gi]||[],bb=b.rawAnswers[fi+'_'+gi]||[],same=aa.filter(x=>bb.includes(x));const label=`${it.q.prompt}${g.title?'（'+g.title+'）':''}`;const names=keys=>keys.map(k=>{const o=g.options.find(x=>x.key===k);return o?o.label:k}).join('、');if(same.length)shared.push(`${label}：${names(same)}`);if(aa.join('|')!==bb.join('|'))diff.push(`${label}<br><span>${escapeHtml(a.name)}：${escapeHtml(names(aa))}<br>${escapeHtml(b.name)}：${escapeHtml(names(bb))}</span>`);}));
+ const sim=similarity(a,b);
+ el.innerHTML=`<div class="profile-type"><div class="eyebrow">PAIR SIMILARITY</div><h3>${escapeHtml(a.name)} × ${escapeHtml(b.name)}</h3><p>作答相似度：<strong>${sim}%</strong></p><p>${escapeHtml(a.profile.code)} ${escapeHtml(a.profile.type.name)} × ${escapeHtml(b.profile.code)} ${escapeHtml(b.profile.type.name)}</p></div><div class="type-grid-all"><div class="type-mini"><h4>共同偏好（${shared.length} 項）</h4>${shared.length?shared.slice(0,12).map(x=>`<p>✓ ${escapeHtml(x)}</p>`).join(''):'<p>目前沒有完全重疊的選項。</p>'}</div><div class="type-mini"><h4>不同選擇（${diff.length} 項）</h4>${diff.length?diff.slice(0,12).map(x=>`<p>• ${x}</p>`).join(''):'<p>作答選擇完全一致。</p>'}</div></div>`;
+}
+
+function restartQuiz(){
+ if(Object.keys(answers).length&&!confirm('確定要開始一份新的測驗嗎？（本次未完成答案會清除，已完成的歷次紀錄與旅伴名單不會被刪除）'))return;
+ index=0;answers={};quizDone=false;userName='';activeRecordId='';clearProgress();
+ $('quizUserName').value='';
+ showPage('nameStep');
+}
+
+(function restore(){const p=loadProgress();if(p){answers=p.answers;index=p.index;quizDone=p.done;userName=p.name||'';activeRecordId=p.activeRecordId||'';}})();
+refreshHome();
+showRoster();
+renderHistory();
+
+</script>
+</body></html>
